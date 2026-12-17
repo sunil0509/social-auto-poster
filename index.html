@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Auto Poster — Sharp Character & Comic Studio</title>
+  <title>Social Auto Poster — FLUX.2 HD & Comic Studio</title>
   <script src="https://js.puter.com/v2/"></script>
   <style>
     :root {
@@ -227,15 +227,15 @@
   <div class="container">
     <header>
       <div>
-        <h1>Social Auto Poster — Sharp Character &amp; Comic Studio</h1>
-        <p>अपने HD Character फोटो से क्रिस्टल-क्लियर Speech-Bubble कॉमिक एड बनाएँ (100% फ्री)</p>
+        <h1>Social Auto Poster — FLUX.2 HD &amp; Comic Studio</h1>
+        <p>नया Cloudflare FLUX.2 Klein + HD Character अपलोड + 100% फ्री Speech-Bubble पोस्टर</p>
       </div>
-      <span class="badge">🎭 HD Character + Free AI</span>
+      <span class="badge">⚡ FLUX.2 Klein + Free AI</span>
     </header>
 
     <div class="grid">
       <section class="card">
-        <h2>1. अपनी कहानी, Character और एड डिटेल्स भरें</h2>
+        <h2>1. अपनी कहानी, Character और AI इंजन चुनें</h2>
 
         <div class="row">
           <div>
@@ -248,18 +248,21 @@
             </select>
           </div>
           <div>
-            <label for="aiEngine">बैकग्राउंड AI इंजन (जब अपनी BG फोटो न डालें)</label>
+            <label for="aiEngine">AI इंजन चुनें</label>
             <select id="aiEngine">
-              <option value="pollinations" selected>🌸 Pollinations Free AI (बिना API Key, बिना बैलेंस)</option>
-              <option value="cloudflare">☁️ Cloudflare Workers AI (रोज़ 10,000 पॉइंट्स फ्री)</option>
-              <option value="auto-free">🔄 Auto Free (पहले Cloudflare, फिर Pollinations)</option>
+              <option value="auto-free" selected>🔄 Auto Free (पहले Cloudflare FLUX.2, फिर Pollinations)</option>
+              <option value="@cf/black-forest-labs/flux-2-klein-9b">💎 Cloudflare FLUX.2 Klein 9B (सबसे शार्प HD)</option>
+              <option value="@cf/black-forest-labs/flux-2-klein-4b">⚡ Cloudflare FLUX.2 Klein 4B (ज़्यादा फ्री फोटो/दिन)</option>
+              <option value="@cf/black-forest-labs/flux-1-schnell">☁️ Cloudflare FLUX.1 Schnell</option>
+              <option value="pollinations">🌸 Pollinations Free AI (बिना Cloudflare लिमिट)</option>
             </select>
+            <p class="hint" style="margin-top:4px;">Cloudflare के 10,000 फ्री पॉइंट्स रोज़ सुबह 5:30 AM पर रिसेट होते हैं।</p>
           </div>
         </div>
 
         <!-- Sharp Character & Background Upload Box -->
         <div class="char-box">
-          <div style="font-weight:700; color:#facc15; font-size:0.9rem;">🎭 अपनी HD Character फोटो लगाएँ (ताकि चेहरा धुँधला न आए!)</div>
+          <div style="font-weight:700; color:#facc15; font-size:0.9rem;">🎭 अपनी HD Character फोटो लगाएँ (वैकल्पिक — 100% क्रिस्टल-क्लियर चेहरा)</div>
           <div class="row">
             <div>
               <label for="charUpload">Character / Couple फोटो (1 या 2 चुनें)</label>
@@ -289,7 +292,6 @@
               </label>
             </div>
           </div>
-          <p class="hint">💡 Character अपलोड करने पर पोस्टर <b>तुरंत 1 सेकंड में</b> बनेगा और चेहरा बिल्कुल HD साफ़ आएगा!</p>
         </div>
 
         <!-- Story Box -->
@@ -363,7 +365,7 @@
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button id="genBtn" class="btn" style="flex:1; min-width:220px;" onclick="generatePreview()">🔥 HD पोस्टर जनरेट करें</button>
-          <button type="button" class="btn btn-blue" style="flex:1; min-width:220px;" onclick="copyNanoBananaPrompt()">📋 Free Gemini / Nano Banana Prompt कॉपी करें</button>
+          <button type="button" class="btn btn-blue" style="flex:1; min-width:220px;" onclick="copyNanoBananaPrompt()">📋 Gemini / Meta AI Prompt कॉपी करें</button>
         </div>
 
         <div id="warnBox" class="warn-box"></div>
@@ -402,7 +404,7 @@
     <section class="card">
       <h2>4. लाइव प्रीव्यू और डाउनलोड</h2>
       <div id="previewGrid" class="preview-grid">
-        <div class="preview-img">यहाँ आपका HD Character कॉमिक पोस्टर दिखेगा। ऊपर पीला बटन दबाएँ!</div>
+        <div class="preview-img">यहाँ आपका FLUX.2 HD / Character कॉमिक पोस्टर दिखेगा। ऊपर पीला बटन दबाएँ!</div>
       </div>
       <div id="captionBox" class="caption-box">कैप्शन और हैशटैग यहाँ दिखेंगे...</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -581,7 +583,6 @@
       });
     }
 
-    // Smart Chroma / Flat Background Removal (with safety check so real scenes aren't broken)
     function isGreenScreenImage(img) {
       const c = document.createElement('canvas');
       c.width = 40;
@@ -729,7 +730,7 @@ Return ONLY valid JSON:
           : `Bright warm scenic background matching this story: ${story.slice(0, 150)}. Atmospheric lighting, EMPTY background with NO people, NO text, NO watermark`;
       } else {
         scenePrompt = isSampleHotel
-          ? `Bright warm sunlit luxury hotel reception lobby background, waist-up medium close-up commercial photo of two expressive stylish young Indian professionals in smart dark blazers: man on left scratching head confused, woman on right smiling pointing playfully, generous open space in corners, NO text, NO speech bubbles`
+          ? `Bright warm sunlit luxury hotel reception lobby background, waist-up medium close-up commercial photo of two expressive stylish young Indian professionals in smart dark blazers: man on left scratching head with confused questioning smile looking right, woman on right smiling pointing playfully toward him, crisp DSLR 85mm commercial photography, generous open space in corners, NO text, NO speech bubbles`
           : `Vibrant commercial comic-style photo illustrating: ${story.slice(0, 180)}. Expressive Indian characters waist-up, bright warm lighting, generous open space in corners, NO text, NO speech bubbles`;
       }
 
@@ -752,12 +753,23 @@ Return ONLY valid JSON:
     }
 
     async function generateFreeSceneImage(scenePrompt, engine, ratio) {
-      if (engine === 'pollinations') return fetchPollinationsImage(scenePrompt);
-      if (engine === 'cloudflare') return fetchCloudflareImage(scenePrompt, ratio);
+      if (engine === 'pollinations') {
+        return { src: await fetchPollinationsImage(scenePrompt), warning: '' };
+      }
+      if (engine.startsWith('@cf/')) {
+        return { src: await fetchCloudflareImage(scenePrompt, engine, ratio), warning: '' };
+      }
+      // auto-free: try Cloudflare FLUX.2 Klein 4B first, fall back to Pollinations
       try {
-        return await fetchCloudflareImage(scenePrompt, ratio);
-      } catch {
-        return await fetchPollinationsImage(scenePrompt);
+        return {
+          src: await fetchCloudflareImage(scenePrompt, '@cf/black-forest-labs/flux-2-klein-4b', ratio),
+          warning: ''
+        };
+      } catch (cfErr) {
+        return {
+          src: await fetchPollinationsImage(scenePrompt),
+          warning: `Cloudflare कोटा पूरा होने पर Pollinations Free से बनाया गया (${cfErr.message.slice(0, 50)})`
+        };
       }
     }
 
@@ -778,11 +790,11 @@ Return ONLY valid JSON:
       });
     }
 
-    async function fetchCloudflareImage(prompt, ratio) {
+    async function fetchCloudflareImage(prompt, model, ratio) {
       const cfRes = await fetch('/api/generate-images', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt, prompts: [prompt], count: 1, model: '@cf/black-forest-labs/flux-1-schnell', ratio })
+        body: JSON.stringify({ prompt, prompts: [prompt], count: 1, model, ratio })
       });
       if (!cfRes.ok) {
         const txt = await cfRes.text();
@@ -1008,7 +1020,6 @@ Return ONLY valid JSON:
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
 
-      // 1. Draw Crisp/Portrait-Blurred Background
       const bg = await loadImg(bgSrc);
       ctx.save();
       if (blurBg && charCutouts.length > 0) {
@@ -1020,7 +1031,6 @@ Return ONLY valid JSON:
       ctx.drawImage(bg, (dims.w - bw) / 2, (dims.h - bh) / 2, bw, bh);
       ctx.restore();
 
-      // 2. Draw Sharp Uploaded Character Cutout(s)
       if (charCutouts.length === 1) {
         const chImg = charCutouts[0];
         const isFullBody = chImg.height > chImg.width * 1.15;
@@ -1063,14 +1073,12 @@ Return ONLY valid JSON:
         });
       }
 
-      // 3. Draw 4 Sample-Style Speech Bubbles
       const hlWords = biz.split(/\s+/);
       if (bubbles[0]) drawSampleComicBubble(ctx, bubbles[0], 18, 18, dims.w * 0.43, 'down-right', false, hlWords);
       if (bubbles[1]) drawSampleComicBubble(ctx, bubbles[1], dims.w - dims.w * 0.45 - 18, 18, dims.w * 0.45, 'down-left', false, hlWords);
       if (bubbles[2]) drawSampleComicBubble(ctx, bubbles[2], 22, dims.h * 0.56, dims.w * 0.34, 'up-right', false, hlWords);
       if (bubbles[3]) drawSampleComicBubble(ctx, bubbles[3], dims.w - dims.w * 0.39 - 22, dims.h * 0.53, dims.w * 0.39, 'up-left', true, hlWords);
 
-      // 4. Draw 3D Wooden House Plaque
       if (showPlaque) {
         drawWoodenHousePlaque(ctx, biz, tagline, dims);
       }
@@ -1203,7 +1211,7 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
 
       await navigator.clipboard?.writeText(fullPrompt);
       const warnBox = document.getElementById('warnBox');
-      warnBox.innerHTML = '✅ <b>Prompt कॉपी हो गया!</b> अब <a href="https://gemini.google.com/" target="_blank" style="color:#38bdf8; text-decoration:underline;">gemini.google.com</a> या <a href="https://aistudio.google.com/" target="_blank" style="color:#38bdf8; text-decoration:underline;">aistudio.google.com</a> खोलें और सीधे पेस्ट कर दें—बिल्कुल सैंपल जैसी फोटो फ्री बनेगी!';
+      warnBox.innerHTML = '✅ <b>Prompt कॉपी हो गया!</b> अब <a href="https://gemini.google.com/" target="_blank" style="color:#38bdf8; text-decoration:underline;">gemini.google.com</a> या <a href="https://www.meta.ai/" target="_blank" style="color:#38bdf8; text-decoration:underline;">meta.ai</a> में पेस्ट कर दें!';
       warnBox.style.display = 'block';
     }
 
@@ -1242,7 +1250,7 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
       btn.disabled = true;
       btn.textContent = '⏳ HD पोस्टर बन रहा है...';
       captionBox.textContent = '⏳ कैप्शन तैयार हो रहा है...';
-      grid.innerHTML = '<div class="preview-img">⏳ आपका HD पोस्टर तैयार हो रहा है...</div>';
+      grid.innerHTML = '<div class="preview-img">⏳ आपका HD पोस्टर तैयार हो रहा है (10-20 सेकंड)...</div>';
 
       try {
         const hasChars = savedChars.length > 0;
@@ -1251,7 +1259,12 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
 
         let bgSrc = savedBg;
         if (!bgSrc) {
-          bgSrc = await generateFreeSceneImage(plan.scenePrompt, engine, ratio);
+          const res = await generateFreeSceneImage(plan.scenePrompt, engine, ratio);
+          bgSrc = res.src;
+          if (res.warning) {
+            warnBox.textContent = `ℹ️ ${res.warning}`;
+            warnBox.style.display = 'block';
+          }
         }
 
         const charCutouts = [];

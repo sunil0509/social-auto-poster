@@ -1,0 +1,1004 @@
+बिल्कुल! ऊपर ढूँढने की ज़रूरत नहीं है—यहाँ पूरा कोड दोबारा दे रहा हूँ। इसके **ऊपर दाईं तरफ `Copy` बटन** पर क्लिक करके इसे कॉपी कर लीजिए:
+
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Auto Poster — AI Daily Content & Multi-Account Publisher</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding: 16px; }
+    .container { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.35rem; font-weight: 700; }
+    header p { color: var(--muted); font-size: 0.9rem; }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card h2 { font-size: 1.05rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .check-inline input { width: auto; }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+    }
+    .day-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.82rem;
+    }
+    .day-box strong { display: block; margin-bottom: 6px; color: var(--text); }
+    .account-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .account-item span { font-size: 0.9rem; }
+    .account-item small { color: var(--muted); display: block; font-size: 0.75rem; }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .preview-img {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .caption-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+    .status { font-size: 0.85rem; color: var(--success); display: none; }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Social Auto Poster</h1>
+        <p>रोज़ाना नई AI प्रमोशन पोस्ट, Canva पोस्टर और Reels जनरेटर</p>
+      </div>
+      <span class="badge">Step 1 & 2: AI Photo + Promo Studio</span>
+    </header>
+
+    <div class="grid">
+      <!-- Left: Daily Input -->
+      <section class="card">
+        <h2>1. आज की पोस्ट की डिटेल्स भरें</h2>
+
+        <div class="row">
+          <div>
+            <label for="bizName">बिज़नेस / पेज का नाम</label>
+            <input id="bizName" type="text" value="HOTEL GS HOME" onchange="saveFields()" />
+          </div>
+          <div>
+            <label for="ctaText">बुकिंग नंबर / CTA (पोस्टर व रील पर दिखेगा)</label>
+            <input id="ctaText" type="text" value="BOOK NOW • 24x7 CHECK-IN" onchange="saveFields()" />
+          </div>
+        </div>
+
+        <div>
+          <label for="topic">आज का टॉपिक / ऑफर / संदेश</label>
+          <textarea id="topic" placeholder="जैसे: आज का स्पेशल रूम ऑफर, साफ़-सुथरे कमरे, फ्री Wi-Fi और 100% सेफ्टी के साथ 24x7 चेक-इन।" onchange="saveFields()">साफ़-सुथरे AC कमरे, फ्री Wi-Fi, 100% सेफ्टी और 24x7 आसान चेक-इन सुविधा।</textarea>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="contentType">कंटेंट टाइप</label>
+            <select id="contentType" onchange="syncAspectRatio()">
+              <option value="gemini">AI Promotional Photos (2–5 फोटो)</option>
+              <option value="canva">Canva Branded Poster</option>
+              <option value="reel">AI Reel / Video (.webm)</option>
+            </select>
+          </div>
+          <div>
+            <label for="promoStyle">डिज़ाइन स्टाइल (Photo Mode)</label>
+            <select id="promoStyle">
+              <option value="promo" selected>Clean Promo Banner (सबसे प्रोफेशनल)</option>
+              <option value="bubbles">Comic / Dialogue Bubbles (करैक्टर + बबल)</option>
+              <option value="minimal">Minimal Logo Only (सिर्फ साफ़ फोटो)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="imgCount">कितनी फोटो / रील स्लाइड्स बनें?</label>
+            <select id="imgCount">
+              <option value="2">2 फोटो</option>
+              <option value="3" selected>3 फोटो</option>
+              <option value="4">4 फोटो</option>
+              <option value="5">5 फोटो</option>
+            </select>
+          </div>
+          <div>
+            <label for="aspectRatio">सोशल मीडिया साइज़ (FB + IG फिट)</label>
+            <select id="aspectRatio">
+              <option value="1:1">1:1 Square (1080×1080) — Post/Poster</option>
+              <option value="4:5">4:5 Portrait (1080×1350) — IG Feed Best</option>
+              <option value="9:16">9:16 Vertical (1080×1920) — Reels</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="aiModel">AI इमेज मॉडल (Cloudflare Workers AI)</label>
+            <select id="aiModel">
+              <option value="@cf/leonardo/lucid-origin" selected>Leonardo Lucid Origin (प्रमोशन व रियलिस्टिक बेस्ट)</option>
+              <option value="@cf/black-forest-labs/flux-1-schnell">FLUX.1 Schnell (तेज़ व नैचुरल फोटो)</option>
+              <option value="@cf/bytedance/stable-diffusion-xl-lightning">SDXL Lightning (तेज़ कमर्शियल डिज़ाइन)</option>
+              <option value="@cf/stabilityai/stable-diffusion-xl-base-1.0">SDXL Base 1.0 (क्लासिक हाई क्वालिटी)</option>
+            </select>
+          </div>
+          <div>
+            <label for="geminiKey">Gemini API Key (वैकल्पिक — स्मार्ट कैप्शन के लिए)</label>
+            <input id="geminiKey" type="password" placeholder="AIza... (बिना इसके भी फोटो बनेंगी)" onchange="localStorage.setItem('sap_gemini_key', this.value.trim())" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="logoUpload">आपका लोगो (हर पोस्ट के कोने में)</label>
+            <div id="logoSavedBadge" style="display:none; font-size:0.85rem; color:#22c55e; padding:6px 0;">
+              ✅ लोगो सेव है
+              <button type="button" onclick="showLogoInput()" style="background:none; border:none; color:#38bdf8; cursor:pointer; text-decoration:underline; margin-left:8px;">बदलें</button>
+              <button type="button" onclick="clearLogo()" style="background:none; border:none; color:#ef4444; cursor:pointer; text-decoration:underline; margin-left:8px;">हटाएँ</button>
+            </div>
+            <input id="logoUpload" type="file" accept="image/*" onchange="saveLogo(this)" />
+            <label class="check-inline">
+              <input id="logoTransparent" type="checkbox" checked />
+              लोगो का बैकग्राउंड ऑटो-हटाएँ (Transparent)
+            </label>
+          </div>
+
+          <div>
+            <label for="bgUpload">अपनी रूम / बैकग्राउंड फोटो चुनें (वैकल्पिक, 1–5)</label>
+            <input id="bgUpload" type="file" accept="image/*" multiple />
+            <p class="hint" style="margin-top:4px;">फोटो न चुनने पर Cloudflare AI से नई फोटो बनेंगी।</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="charUpload">कपल / करैक्टर फोटो (वैकल्पिक — सामने लगाने के लिए)</label>
+          <input id="charUpload" type="file" accept="image/*" />
+          <label class="check-inline">
+            <input id="charTransparent" type="checkbox" checked />
+            करैक्टर का सॉलिड/ग्रीन बैकग्राउंड हटाएँ
+          </label>
+        </div>
+
+        <button id="genBtn" class="btn" onclick="generatePreview()">✨ आज की पोस्ट / फोटो / रील जनरेट करें</button>
+        <div id="warnBox" class="warn-box"></div>
+      </section>
+
+      <!-- Right: Weekly Mix & Accounts -->
+      <section class="card">
+        <h2>2. वीकली कंटेंट मिक्स (सेव रहता है)</h2>
+        <div class="schedule-grid" id="scheduleGrid">
+          <div class="day-box" data-day="mon"><strong>सोमवार</strong><select onchange="saveSchedule()"><option>Gemini (3 फोटो)</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="tue"><strong>मंगलवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>Gemini (3 फोटो)</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="wed"><strong>बुधवार</strong><select onchange="saveSchedule()"><option>Gemini (3 फोटो)</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="thu"><strong>गुरुवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Gemini (3 फोटो)</option><option>Canva पोस्टर</option></select></div>
+          <div class="day-box" data-day="fri"><strong>शुक्रवार</strong><select onchange="saveSchedule()"><option>Gemini (4 फोटो)</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="sat"><strong>शनिवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>AI Reel</option><option>Gemini (3 फोटो)</option></select></div>
+          <div class="day-box" data-day="sun"><strong>रविवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Gemini (5 फोटो)</option><option>Canva पोस्टर</option></select></div>
+        </div>
+
+        <h2 style="margin-top:6px;">3. जुड़े हुए Facebook & Instagram अकाउंट्स</h2>
+        <div class="account-item">
+          <div>
+            <span>Facebook Page — Hotel GS Home</span>
+            <small>Step 3 में Meta Graph API से कनेक्ट होगा</small>
+          </div>
+          <input type="checkbox" checked style="width:auto;" />
+        </div>
+        <div class="account-item">
+          <div>
+            <span>Instagram Business — @hotelgshome</span>
+            <small>Step 3 में Meta Graph API से कनेक्ट होगा</small>
+          </div>
+          <input type="checkbox" checked style="width:auto;" />
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom: Live Preview -->
+    <section class="card">
+      <h2>4. लाइव प्रीव्यू और डाउनलोड</h2>
+      <div id="previewGrid" class="preview-grid">
+        <div class="preview-img">यहाँ आपकी जनरेट हुई प्रमोशन फोटो, Canva पोस्टर या रील वीडियो दिखेगा।</div>
+      </div>
+      <div id="captionBox" class="caption-box">कैप्शन और हैशटैग यहाँ दिखेंगे...</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-secondary" onclick="copyCaption()">📋 कैप्शन कॉपी करें</button>
+        <button class="btn" onclick="publishMock()">🚀 सभी चुने हुए अकाउंट्स पर पोस्ट करें</button>
+        <span id="pubStatus" class="status">✅ अभी फोटो/पोस्टर की क्वालिटी टेस्ट करें — पसंद आने पर Step 3 में Meta API जोड़ेंगे!</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let savedLogoDataUrl = localStorage.getItem('sap_logo') || '';
+
+    (function init() {
+      const savedKey = localStorage.getItem('sap_gemini_key');
+      if (savedKey) document.getElementById('geminiKey').value = savedKey;
+
+      const savedBiz = localStorage.getItem('sap_biz');
+      if (savedBiz) document.getElementById('bizName').value = savedBiz;
+
+      const savedCta = localStorage.getItem('sap_cta');
+      if (savedCta) document.getElementById('ctaText').value = savedCta;
+
+      const savedTopic = localStorage.getItem('sap_topic');
+      if (savedTopic) document.getElementById('topic').value = savedTopic;
+
+      try {
+        const sched = JSON.parse(localStorage.getItem('sap_schedule') || '{}');
+        document.querySelectorAll('#scheduleGrid .day-box').forEach((box) => {
+          const d = box.dataset.day;
+          if (sched[d]) box.querySelector('select').value = sched[d];
+        });
+      } catch {}
+
+      if (savedLogoDataUrl) {
+        document.getElementById('logoUpload').style.display = 'none';
+        document.getElementById('logoSavedBadge').style.display = 'block';
+      }
+    })();
+
+    function saveFields() {
+      localStorage.setItem('sap_biz', document.getElementById('bizName').value);
+      localStorage.setItem('sap_cta', document.getElementById('ctaText').value);
+      localStorage.setItem('sap_topic', document.getElementById('topic').value);
+    }
+
+    function saveSchedule() {
+      const sched = {};
+      document.querySelectorAll('#scheduleGrid .day-box').forEach((box) => {
+        sched[box.dataset.day] = box.querySelector('select').value;
+      });
+      localStorage.setItem('sap_schedule', JSON.stringify(sched));
+    }
+
+    function showLogoInput() {
+      document.getElementById('logoUpload').style.display = 'block';
+      document.getElementById('logoSavedBadge').style.display = 'none';
+    }
+
+    function clearLogo() {
+      savedLogoDataUrl = '';
+      localStorage.removeItem('sap_logo');
+      document.getElementById('logoUpload').value = '';
+      showLogoInput();
+    }
+
+    function saveLogo(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const img = await loadImg(reader.result);
+        const maxSide = 512;
+        const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * ratio);
+        c.height = Math.round(img.height * ratio);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        savedLogoDataUrl = c.toDataURL('image/png');
+        try {
+          localStorage.setItem('sap_logo', savedLogoDataUrl);
+        } catch {}
+        document.getElementById('logoUpload').style.display = 'none';
+        document.getElementById('logoSavedBadge').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function loadImg(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function makeTransparentCanvas(img) {
+      const off = document.createElement('canvas');
+      off.width = img.width;
+      off.height = img.height;
+      const octx = off.getContext('2d');
+      octx.drawImage(img, 0, 0);
+      const imgData = octx.getImageData(0, 0, off.width, off.height);
+      const d = imgData.data;
+      const bgR = d[0], bgG = d[1], bgB = d[2], bgA = d[3];
+      if (bgA > 200) {
+        const isGreenBg = bgG > bgR * 1.15 && bgG > bgB * 1.15 && bgG > 70;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          if (isGreenBg && g > r * 1.12 && g > b * 1.12 && g > 65) {
+            d[i + 3] = 0;
+          } else {
+            const dist = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+            if (dist < 32) d[i + 3] = 0;
+            else if (dist < 62) d[i + 3] = Math.round(((dist - 32) / 30) * d[i + 3]);
+          }
+        }
+        octx.putImageData(imgData, 0, 0);
+      }
+      return off;
+    }
+
+    function wrapTextLines(ctx, text, maxWidth, maxLines = 3) {
+      const words = (text || '').trim().split(/\s+/);
+      const lines = [];
+      let line = '';
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth) {
+          if (line) lines.push(line);
+          line = w;
+          if (lines.length >= maxLines - 1) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      return lines;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.closePath();
+    }
+
+    function drawSpeechBubble(ctx, text, x, y, maxW, fill = '#ffffff', tailDir = 'down-right') {
+      ctx.save();
+      ctx.font = 'bold 28px system-ui, sans-serif';
+      const lines = wrapTextLines(ctx, text, maxW - 56, 4);
+      const lineH = 34;
+      const padY = 26;
+      const boxW = maxW;
+      const boxH = Math.max(1, lines.length) * lineH + padY * 2;
+      const cx = x + boxW / 2;
+      const cy = y + boxH / 2;
+      const rx = boxW / 2;
+      const ry = boxH / 2;
+
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 12;
+
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#111827';
+      ctx.stroke();
+
+      const tailX = tailDir === 'down-right' ? cx + rx * 0.25 : cx - rx * 0.25;
+      const tipX = tailDir === 'down-right' ? cx + rx * 0.42 : cx - rx * 0.42;
+      ctx.beginPath();
+      ctx.moveTo(tailX - 16, cy + ry - 6);
+      ctx.quadraticCurveTo(tipX, cy + ry + 30, tipX, cy + ry + 32);
+      ctx.quadraticCurveTo(tailX + 18, cy + ry + 8, tailX + 18, cy + ry - 6);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#111827';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx - 3, ry - 3, 0, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      ctx.fillStyle = '#111827';
+      ctx.textAlign = 'center';
+      lines.forEach((ln, idx) => {
+        ctx.fillText(ln, cx, y + padY + 26 + idx * lineH);
+      });
+      ctx.restore();
+    }
+
+    function drawLogo(ctx, logoImg, dims, transparent) {
+      if (!logoImg) return;
+      const source = transparent ? makeTransparentCanvas(logoImg) : logoImg;
+      const lgW = dims.w * 0.19;
+      const lgH = (logoImg.height / logoImg.width) * lgW;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 10;
+      ctx.drawImage(source, dims.w - lgW - 28, dims.h - lgH - 28, lgW, lgH);
+      ctx.restore();
+    }
+
+    async function composePostImage(bgSrc, charImg, logoImg, ratio, bubbles, mode, promoStyle, biz, topic, ctaText) {
+      const dims = ratio === '9:16' ? { w: 1080, h: 1920 } : (ratio === '4:5' ? { w: 1080, h: 1350 } : { w: 1080, h: 1080 });
+      const canvas = document.createElement('canvas');
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      const bg = await loadImg(bgSrc);
+      const scale = Math.max(dims.w / bg.width, dims.h / bg.height);
+      const bw = bg.width * scale;
+      const bh = bg.height * scale;
+      ctx.drawImage(bg, (dims.w - bw) / 2, (dims.h - bh) / 2, bw, bh);
+
+      const useCharTransparent = document.getElementById('charTransparent').checked;
+      const useLogoTransparent = document.getElementById('logoTransparent').checked;
+
+      if (mode === 'canva') {
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(22, 22, dims.w - 44, dims.h - 44);
+
+        const topGrad = ctx.createLinearGradient(0, 0, 0, 260);
+        topGrad.addColorStop(0, 'rgba(15,23,42,0.85)');
+        topGrad.addColorStop(1, 'rgba(15,23,42,0)');
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, dims.w, 260);
+
+        ctx.font = 'bold 34px system-ui, sans-serif';
+        const bizText = biz.toUpperCase();
+        const pillW = Math.min(dims.w - 96, Math.max(300, ctx.measureText(bizText).width + 64));
+        roundRect(ctx, 48, 48, pillW, 74, 14);
+        ctx.fillStyle = 'rgba(15,23,42,0.92)';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#facc15';
+        ctx.stroke();
+
+        ctx.fillStyle = '#facc15';
+        ctx.fillText(bizText, 78, 97);
+
+        const grad = ctx.createLinearGradient(0, dims.h * 0.48, 0, dims.h);
+        grad.addColorStop(0, 'rgba(15,23,42,0)');
+        grad.addColorStop(0.5, 'rgba(15,23,42,0.72)');
+        grad.addColorStop(1, 'rgba(15,23,42,0.96)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, dims.h * 0.48, dims.w, dims.h * 0.52);
+
+        if (charImg) {
+          const chSource = useCharTransparent ? makeTransparentCanvas(charImg) : charImg;
+          const chW = dims.w * 0.55;
+          const chH = (charImg.height / charImg.width) * chW;
+          ctx.drawImage(chSource, dims.w - chW - 40, dims.h - chH * 0.72, chW, chH);
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 38px system-ui, sans-serif';
+        const maxTextW = dims.w - (logoImg ? 300 : 110);
+        const lines = wrapTextLines(ctx, topic, maxTextW, 3);
+        const lineH = 48;
+        const startY = dims.h - 140 - (lines.length - 1) * lineH;
+        lines.forEach((ln, i) => ctx.fillText(ln, 52, startY + i * lineH));
+
+        ctx.font = 'bold 26px system-ui, sans-serif';
+        const ctaLabel = (ctaText || 'BOOK NOW • 24x7').toUpperCase();
+        const ctaW = Math.min(maxTextW, Math.max(260, ctx.measureText(ctaLabel).width + 56));
+        roundRect(ctx, 52, dims.h - 106, ctaW, 56, 12);
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(ctaLabel, 80, dims.h - 69);
+      } else {
+        if (charImg) {
+          const chSource = useCharTransparent ? makeTransparentCanvas(charImg) : charImg;
+          const chW = dims.w * 0.76;
+          const chH = (charImg.height / charImg.width) * chW;
+          ctx.drawImage(chSource, (dims.w - chW) / 2, dims.h - chH * 0.68, chW, chH);
+        }
+
+        if (promoStyle === 'bubbles') {
+          if (bubbles[0]) drawSpeechBubble(ctx, bubbles[0], 32, 32, dims.w * 0.43, '#ffffff', 'down-right');
+          if (bubbles[1]) drawSpeechBubble(ctx, bubbles[1], dims.w * 0.54, 32, dims.w * 0.43, '#fef08a', 'down-left');
+        } else if (promoStyle === 'promo') {
+          ctx.font = 'bold 30px system-ui, sans-serif';
+          const badgeText = biz.toUpperCase();
+          const bwPill = Math.min(dims.w - 80, ctx.measureText(badgeText).width + 54);
+          roundRect(ctx, 36, 36, bwPill, 60, 30);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
+          ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(badgeText, 62, 76);
+
+          const grad = ctx.createLinearGradient(0, dims.h * 0.58, 0, dims.h);
+          grad.addColorStop(0, 'rgba(15,23,42,0)');
+          grad.addColorStop(1, 'rgba(15,23,42,0.92)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, dims.h * 0.58, dims.w, dims.h * 0.42);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 34px system-ui, sans-serif';
+          const maxW = dims.w - (logoImg ? 290 : 84);
+          const lines = wrapTextLines(ctx, topic, maxW, 2);
+          const baseLineY = dims.h - 118 - (lines.length - 1) * 44;
+          lines.forEach((ln, i) => ctx.fillText(ln, 40, baseLineY + i * 44));
+
+          ctx.font = 'bold 24px system-ui, sans-serif';
+          const cta = (ctaText || 'BOOK NOW • 24x7').toUpperCase();
+          const ctaW = Math.min(maxW, ctx.measureText(cta).width + 44);
+          roundRect(ctx, 40, dims.h - 88, ctaW, 48, 10);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(cta, 62, dims.h - 56);
+        }
+      }
+
+      drawLogo(ctx, logoImg, dims, useLogoTransparent);
+      return canvas.toDataURL('image/png');
+    }
+
+    async function createReelVideo(imageSrcs, ratio, biz, topic, ctaText, logoImg, onProgress) {
+      if (typeof MediaRecorder === 'undefined') {
+        throw new Error('यह ब्राउज़र वीडियो रिकॉर्डिंग (MediaRecorder) सपोर्ट नहीं करता।');
+      }
+      const dims = ratio === '9:16' ? { w: 720, h: 1280 } : (ratio === '4:5' ? { w: 720, h: 900 } : { w: 720, h: 720 });
+      const canvas = document.createElement('canvas');
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+      const ctx = canvas.getContext('2d');
+
+      const imgs = await Promise.all(imageSrcs.map(loadImg));
+      const useLogoTransparent = document.getElementById('logoTransparent').checked;
+      const logoSrcCanvas = logoImg ? (useLogoTransparent ? makeTransparentCanvas(logoImg) : logoImg) : null;
+
+      const mimeOptions = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      const mimeType = mimeOptions.find((m) => MediaRecorder.isTypeSupported(m)) || 'video/webm';
+
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 3_000_000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const done = new Promise((resolve) => {
+        recorder.onstop = () => resolve(URL.createObjectURL(new Blob(chunks, { type: mimeType })));
+      });
+
+      const fps = 30;
+      const secPerSlide = 2.5;
+      const totalFrames = Math.round(imgs.length * secPerSlide * fps);
+      const framesPerSlide = Math.round(secPerSlide * fps);
+
+      recorder.start();
+
+      for (let f = 0; f < totalFrames; f++) {
+        const slideIdx = Math.min(imgs.length - 1, Math.floor(f / framesPerSlide));
+        const localProgress = (f % framesPerSlide) / framesPerSlide;
+        const img = imgs[slideIdx];
+
+        const zoom = 1 + localProgress * 0.1;
+        const baseScale = Math.max(dims.w / img.width, dims.h / img.height) * zoom;
+        const dw = img.width * baseScale;
+        const dh = img.height * baseScale;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, dims.w, dims.h);
+        ctx.drawImage(img, (dims.w - dw) / 2, (dims.h - dh) / 2, dw, dh);
+
+        if (localProgress < 0.18 && slideIdx > 0) {
+          const prev = imgs[slideIdx - 1];
+          const pScale = Math.max(dims.w / prev.width, dims.h / prev.height) * 1.1;
+          ctx.save();
+          ctx.globalAlpha = 1 - localProgress / 0.18;
+          ctx.drawImage(prev, (dims.w - prev.width * pScale) / 2, (dims.h - prev.height * pScale) / 2, prev.width * pScale, prev.height * pScale);
+          ctx.restore();
+        }
+
+        const grad = ctx.createLinearGradient(0, dims.h * 0.62, 0, dims.h);
+        grad.addColorStop(0, 'rgba(15,23,42,0)');
+        grad.addColorStop(1, 'rgba(15,23,42,0.92)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, dims.h * 0.62, dims.w, dims.h * 0.38);
+
+        ctx.font = 'bold 24px system-ui, sans-serif';
+        const bText = biz.toUpperCase();
+        const bW = Math.min(dims.w - 60, ctx.measureText(bText).width + 40);
+        roundRect(ctx, 28, 36, bW, 48, 24);
+        ctx.fillStyle = 'rgba(15,23,42,0.86)';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(bText, 48, 68);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 26px system-ui, sans-serif';
+        const lines = wrapTextLines(ctx, topic, dims.w - 200, 2);
+        lines.forEach((ln, idx) => ctx.fillText(ln, 28, dims.h - 110 + idx * 34));
+
+        ctx.font = 'bold 20px system-ui, sans-serif';
+        const cta = (ctaText || 'BOOK NOW • 24x7').toUpperCase();
+        const ctaW = Math.min(dims.w - 200, ctx.measureText(cta).width + 36);
+        roundRect(ctx, 28, dims.h - 68, ctaW, 40, 8);
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(cta, 46, dims.h - 41);
+
+        if (logoSrcCanvas) {
+          const lgW = dims.w * 0.2;
+          const lgH = (logoImg.height / logoImg.width) * lgW;
+          ctx.drawImage(logoSrcCanvas, dims.w - lgW - 22, dims.h - lgH - 22, lgW, lgH);
+        }
+
+        if (onProgress && f % 10 === 0) {
+          onProgress(Math.round(((f + 1) / totalFrames) * 100));
+        }
+        await new Promise((r) => setTimeout(r, 1000 / fps));
+      }
+
+      recorder.stop();
+      return done;
+    }
+
+    function syncAspectRatio() {
+      const type = document.getElementById('contentType').value;
+      const ratioEl = document.getElementById('aspectRatio');
+      if (type === 'reel') ratioEl.value = '9:16';
+      else if (ratioEl.value === '9:16') ratioEl.value = '1:1';
+    }
+
+    async function generatePreview() {
+      const btn = document.getElementById('genBtn');
+      const warnBox = document.getElementById('warnBox');
+      warnBox.style.display = 'none';
+
+      const apiKey = document.getElementById('geminiKey').value.trim();
+      const biz = document.getElementById('bizName').value.trim() || 'HOTEL GS HOME';
+      const ctaText = document.getElementById('ctaText').value.trim() || 'BOOK NOW • 24x7';
+      const topic = document.getElementById('topic').value.trim() || 'साफ़-सुथरे कमरे, फ्री Wi-Fi और 24x7 चेक-इन सुविधा।';
+      const type = document.getElementById('contentType').value;
+      const promoStyle = document.getElementById('promoStyle').value;
+      const count = parseInt(document.getElementById('imgCount').value, 10);
+      const ratio = document.getElementById('aspectRatio').value;
+      const cssRatio = ratio.replace(':', ' / ');
+
+      const grid = document.getElementById('previewGrid');
+      const captionBox = document.getElementById('captionBox');
+      const total = type === 'canva' ? 1 : count;
+
+      btn.disabled = true;
+      btn.textContent = '⏳ बन रहा है... कृपया प्रतीक्षा करें';
+      captionBox.textContent = '⏳ कैप्शन और क्रिएटिव्स तैयार हो रहे हैं...';
+      grid.innerHTML = '<div class="preview-img">⏳ AI और डिज़ाइन इंजन काम कर रहा है...</div>';
+
+      try {
+        let bubbles = [
+          `Yaar... ${biz} mein kya special hai? 🤔`,
+          `Clean Room, 100% Safety aur Top Comfort! ❤️`
+        ];
+
+        let aiPrompts = [
+          `Realistic luxury modern hotel room interior with warm golden ambient lighting, crisp white bedding, clean hospitality photography, ultra detailed, no text, no watermark`,
+          `Cozy boutique hotel bedroom and lounge area with fresh flowers, warm evening lights, welcoming atmosphere, high resolution commercial photography, no text`,
+          `Modern clean hotel reception and stylish guest suite with comfortable sofa, soft daylight, architectural interior photography, sharp focus, no text`,
+          `Luxury hospitality suite with complimentary coffee setup, clean aesthetic, warm sunlight through curtains, realistic photography, no text`,
+          `Welcoming hotel exterior and illuminated entrance at dusk, modern boutique hotel vibe, realistic commercial photography, no text`
+        ];
+
+        if (apiKey) {
+          try {
+            const capRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [{
+                    text: `For business "${biz}" and offer/topic "${topic}", return ONLY a valid JSON object with:
+{
+  "caption": "engaging Hindi/Hinglish social media caption with emojis and 5 relevant hashtags",
+  "bubbles": ["short curious Hinglish line 1 with emoji (max 9 words)", "short catchy Hinglish reply line 2 with emoji (max 9 words)"],
+  "imagePrompts": [
+    "detailed realistic commercial photography prompt 1 in English (no text/words inside image)",
+    "detailed realistic commercial photography prompt 2 in English (different angle/scene, no text/words)",
+    "detailed realistic commercial photography prompt 3 in English (different scene, no text/words)",
+    "detailed realistic commercial photography prompt 4 in English (different scene, no text/words)",
+    "detailed realistic commercial photography prompt 5 in English (different scene, no text/words)"
+  ]
+}`
+                  }]
+                }],
+                generationConfig: { responseMimeType: 'application/json' }
+              })
+            });
+            const capData = await capRes.json();
+            const rawJson = capData?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (rawJson) {
+              const parsed = JSON.parse(rawJson);
+              captionBox.textContent = parsed.caption || `✨ ${biz} ✨\n\n${topic}`;
+              if (Array.isArray(parsed.bubbles) && parsed.bubbles.length >= 2) bubbles = parsed.bubbles;
+              if (Array.isArray(parsed.imagePrompts) && parsed.imagePrompts.length >= 1) aiPrompts = parsed.imagePrompts;
+            }
+          } catch (e) {
+            captionBox.textContent = `✨ ${biz} ✨\n\n${topic}\n\n📞 ${ctaText}\n\n#HotelGSHome #BestStay #CleanRooms #BookNow #Hospitality`;
+          }
+        } else {
+          captionBox.textContent = `✨ ${biz} ✨\n\n${topic}\n\nअभी बुकिंग के लिए संपर्क करें: ${ctaText}\n\n#${biz.replace(/\s+/g, '')} #SpecialOffer #CleanRooms #BestStay #DailyUpdate`;
+        }
+
+        const bgFiles = Array.from(document.getElementById('bgUpload').files || []);
+        const charFile = document.getElementById('charUpload').files?.[0];
+        const charImg = charFile ? await loadImg(await readFileAsDataURL(charFile)) : null;
+        const logoImg = savedLogoDataUrl ? await loadImg(savedLogoDataUrl) : null;
+
+        let rawImages = [];
+        if (bgFiles.length > 0) {
+          grid.innerHTML = `<div class="preview-img">⏳ आपकी अपलोड की हुई ${bgFiles.length} फोटो पर डिज़ाइन सेट हो रहा है...</div>`;
+          rawImages = await Promise.all(bgFiles.slice(0, 5).map(readFileAsDataURL));
+        } else {
+          const selectedModel = document.getElementById('aiModel').value;
+          grid.innerHTML = `<div class="preview-img">⏳ Cloudflare Workers AI (${selectedModel.split('/').pop()}) से ${total} प्रोमो फोटो बन रही हैं...</div>`;
+
+          const cfRes = await fetch('/api/generate-images', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              prompt: aiPrompts[0],
+              prompts: aiPrompts.slice(0, total),
+              count: total,
+              model: selectedModel,
+              ratio
+            })
+          });
+
+          if (!cfRes.ok) {
+            const errText = await cfRes.text();
+            let errMsg = `HTTP ${cfRes.status}`;
+            try { errMsg = JSON.parse(errText).error || errMsg; } catch {}
+            throw new Error(`Cloudflare AI Backend (/api/generate-images): ${errMsg}। यदि आप सीधे HTML फाइल खोल रहे हैं, तो कृपया Cloudflare Pages / Wrangler से चलाएँ या नीचे अपनी रूम फोटो अपलोड करें।`);
+          }
+
+          const cfData = await cfRes.json();
+          if (!cfData.images?.length) {
+            throw new Error(cfData.error || 'AI से कोई फोटो नहीं मिली।');
+          }
+          rawImages = cfData.images;
+          if (cfData.warnings?.length) {
+            warnBox.textContent = `ℹ️ कुछ फोटो में दिक्कत आई: ${cfData.warnings.join(' | ')}`;
+            warnBox.style.display = 'block';
+          }
+        }
+
+        if (type === 'reel') {
+          grid.innerHTML = `<div class="preview-img" id="reelProg">🎬 AI Reel वीडियो रेंडर हो रहा है... 0%</div>`;
+          const videoUrl = await createReelVideo(rawImages, ratio, biz, topic, ctaText, logoImg, (pct) => {
+            const el = document.getElementById('reelProg');
+            if (el) el.textContent = `🎬 AI Reel वीडियो रेंडर हो रहा है... ${pct}%`;
+          });
+
+          grid.innerHTML = '';
+          const wrap = document.createElement('div');
+          wrap.style.display = 'flex';
+          wrap.style.flexDirection = 'column';
+          wrap.style.gap = '8px';
+          wrap.style.maxWidth = '380px';
+
+          const video = document.createElement('video');
+          video.src = videoUrl;
+          video.controls = true;
+          video.autoplay = true;
+          video.loop = true;
+          video.muted = true;
+          video.playsInline = true;
+          video.style.width = '100%';
+          video.style.borderRadius = '12px';
+          video.style.aspectRatio = cssRatio;
+          video.style.background = '#000';
+
+          const dl = document.createElement('a');
+          dl.href = videoUrl;
+          dl.download = `${biz.replace(/\s+/g, '-')}-reel.webm`;
+          dl.textContent = '⬇️ Reel वीडियो डाउनलोड करें (.webm)';
+          dl.className = 'btn btn-secondary';
+          dl.style.textAlign = 'center';
+          dl.style.textDecoration = 'none';
+
+          wrap.appendChild(video);
+          wrap.appendChild(dl);
+          grid.appendChild(wrap);
+        } else {
+          const finalImages = await Promise.all(
+            rawImages.map((src) =>
+              composePostImage(src, charImg, logoImg, ratio, bubbles, type, promoStyle, biz, topic, ctaText)
+            )
+          );
+
+          grid.innerHTML = '';
+          finalImages.forEach((src, idx) => {
+            const wrap = document.createElement('div');
+            wrap.style.display = 'flex';
+            wrap.style.flexDirection = 'column';
+            wrap.style.gap = '6px';
+
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = `Final Post ${idx + 1}`;
+            img.style.width = '100%';
+            img.style.borderRadius = '10px';
+            img.style.aspectRatio = cssRatio;
+            img.style.objectFit = 'cover';
+
+            const dl = document.createElement('a');
+            dl.href = src;
+            dl.download = `${biz.replace(/\s+/g, '-')}-promo-${idx + 1}.png`;
+            dl.textContent = `⬇️ डाउनलोड #${idx + 1}`;
+            dl.className = 'btn btn-secondary';
+            dl.style.textAlign = 'center';
+            dl.style.textDecoration = 'none';
+            dl.style.padding = '8px';
+            dl.style.fontSize = '0.85rem';
+
+            wrap.appendChild(img);
+            wrap.appendChild(dl);
+            grid.appendChild(wrap);
+          });
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="preview-img" style="border-color:#ef4444; color:#fca5a5;">❌ ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ आज की पोस्ट / फोटो / रील जनरेट करें';
+      }
+    }
+
+    function copyCaption() {
+      const txt = document.getElementById('captionBox').textContent;
+      navigator.clipboard?.writeText(txt);
+      const status = document.getElementById('pubStatus');
+      status.textContent = '✅ कैप्शन क्लिपबोर्ड पर कॉपी हो गया!';
+      status.style.display = 'inline';
+    }
+
+    function publishMock() {
+      const status = document.getElementById('pubStatus');
+      status.textContent = '✅ अभी फोटो/पोस्टर की क्वालिटी टेस्ट करें — पसंद आने पर Step 3 में Meta API जोड़ेंगे!';
+      status.style.display = 'inline';
+    }
+  </script>
+</body>
+</html>
+```
+
+### अब फटाफट यह करें:
+1. कोड के कोने में **Copy** दबाएँ → **Notepad** में `Ctrl + V` से पेस्ट करें।
+2. **File → Save As** → बाईं तरफ **Desktop** चुनें → नीचे **Save as type** में **All Files (*.*)** चुनें → नाम लिखें **`index.html`** → **Save** करें।
+3. Desktop पर जाकर **`index.html`** पर दो बार क्लिक करें!
+
+जब खुल जाए और अपनी रूम फोटो डालकर देख लें, तो बताइए!

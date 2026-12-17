@@ -1,9 +1,27 @@
+बिल्कुल! मैंने इसमें **Puter AI (बिल्कुल फ्री, बिना API Key और बिना Cloudflare लिमिट के)** जोड़ दिया है! 🚀
+
+अब आपके पास **दो AI इंजन** हो गए हैं:
+1. **Puter AI (FLUX.1 Schnell / GPT Image)** — आज का कोटा खत्म होने के बाद भी चलेगा! *(पहली बार चलाने पर एक छोटा पॉपअप आ सकता है, उसमें अपनी Gmail से 1-क्लिक फ्री लॉगिन कर दीजिएगा—कोई कार्ड या पैसा नहीं लगेगा।)*
+2. **Cloudflare Workers AI** — कल सुबह 5:30 बजे फिर से 10,000 फ्री पॉइंट्स आने पर यह भी चलेगा!
+*(और **Auto** मोड में अगर Cloudflare खत्म हो जाए तो यह अपने आप Puter AI से फोटो बना देगा!)*
+
+---
+
+### बस हमेशा की तरह 30 सेकंड में अपडेट करें:
+
+1. एडिट लिंक खोलें: 👉 **`https://github.com/sunil0509/social-auto-poster/edit/main/index.html`**
+2. अंदर क्लिक करके **`Ctrl + A`** → **`Delete`** दबाएँ।
+3. नीचे वाले कोड के कोने में **`Copy`** दबाकर वहाँ **`Ctrl + V`** से पेस्ट करें → **`Commit changes...`** → **`Commit changes`** दबा दें।
+4. **30 सेकंड बाद** **`https://social-auto-poster.pages.dev/`** को **`Ctrl + Shift + R`** से Refresh करके चेक करें!
+
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Social Auto Poster — Hotel Ad Studio</title>
+  <script src="https://js.puter.com/v2/"></script>
   <style>
     :root {
       --bg: #0f172a;
@@ -163,9 +181,9 @@
     <header>
       <div>
         <h1>Social Auto Poster — Ad Studio</h1>
-        <p>सैंपल जैसा प्रोफेशनल कपल एड, रूम सर्कल, फीचर बैज और ऑटो कैप्शन जनरेटर</p>
+        <p>सैंपल जैसा प्रोफेशनल कपल एड, रूम सर्कल, फीचर बैज और मल्टी-AI जनरेटर</p>
       </div>
-      <span class="badge">✨ Agency Ad Mode v2</span>
+      <span class="badge">✨ Multi-AI Ready (Puter + Cloudflare)</span>
     </header>
 
     <div class="grid">
@@ -211,10 +229,31 @@
           <div>
             <label for="imgCount">कितनी नई पोस्ट बनें?</label>
             <select id="imgCount">
-              <option value="1">1 पोस्ट</option>
+              <option value="1" selected>1 पोस्ट (तेज़ व फ्री टेस्टिंग)</option>
               <option value="2">2 पोस्ट</option>
-              <option value="3" selected>3 पोस्ट (अलग-अलग डायलॉग व कपल)</option>
+              <option value="3">3 पोस्ट</option>
               <option value="4">4 पोस्ट</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="aiEngine">AI इंजन चुनें (फोटो बनाने वाला)</label>
+            <select id="aiEngine">
+              <option value="puter-flux" selected>Puter AI — FLUX.1 Schnell (फ्री, बिना Cloudflare लिमिट)</option>
+              <option value="puter-gpt">Puter AI — GPT Image 2.6 Flare (हाई क्वालिटी)</option>
+              <option value="auto">Auto (पहले Cloudflare, खत्म होने पर Puter AI)</option>
+              <option value="cloudflare">Cloudflare Workers AI (10,000/दिन फ्री)</option>
+            </select>
+            <p class="hint" style="margin-top:4px;">Puter AI पहली बार फ्री लॉगिन पूछ सकता है (Gmail से कर लें)।</p>
+          </div>
+          <div>
+            <label for="aiModel">Cloudflare मॉडल (जब Cloudflare चुनें)</label>
+            <select id="aiModel">
+              <option value="@cf/black-forest-labs/flux-1-schnell" selected>FLUX.1 Schnell</option>
+              <option value="@cf/leonardo/lucid-origin">Leonardo Lucid Origin</option>
+              <option value="@cf/bytedance/stable-diffusion-xl-lightning">SDXL Lightning (कम कोटा)</option>
             </select>
           </div>
         </div>
@@ -229,12 +268,8 @@
             </select>
           </div>
           <div>
-            <label for="aiModel">AI फोटो मॉडल</label>
-            <select id="aiModel">
-              <option value="@cf/black-forest-labs/flux-1-schnell" selected>FLUX.1 Schnell (इंसान/कपल के चेहरे सबसे असली)</option>
-              <option value="@cf/leonardo/lucid-origin">Leonardo Lucid Origin (होटल व ग्राफिक्स बेस्ट)</option>
-              <option value="@cf/bytedance/stable-diffusion-xl-lightning">SDXL Lightning (तेज़)</option>
-            </select>
+            <label for="geminiKey">Gemini API Key (वैकल्पिक — हर दिन नए डायलॉग के लिए)</label>
+            <input id="geminiKey" type="password" placeholder="AIza... (बिना इसके भी बढ़िया डायलॉग आएंगे)" onchange="localStorage.setItem('sap_gemini_key', this.value.trim())" />
           </div>
         </div>
 
@@ -260,19 +295,13 @@
           </div>
         </div>
 
-        <div class="row">
-          <div>
-            <label for="coupleUpload">अपनी कपल/मॉडल फोटो (वैकल्पिक — खाली छोड़ने पर AI बनाएगा)</label>
-            <input id="coupleUpload" type="file" accept="image/*" multiple />
-            <label class="check-inline">
-              <input id="coupleRemoveGreen" type="checkbox" checked />
-              कपल फोटो का हरा (Green) बैकग्राउंड हटाकर होटल लगाएँ
-            </label>
-          </div>
-          <div>
-            <label for="geminiKey">Gemini API Key (वैकल्पिक — हर दिन नए डायलॉग के लिए)</label>
-            <input id="geminiKey" type="password" placeholder="AIza... (बिना इसके भी बढ़िया डायलॉग आएंगे)" onchange="localStorage.setItem('sap_gemini_key', this.value.trim())" />
-          </div>
+        <div>
+          <label for="coupleUpload">अपनी कपल/मॉडल फोटो (वैकल्पिक — खाली छोड़ने पर AI नया कपल बनाएगा)</label>
+          <input id="coupleUpload" type="file" accept="image/*" multiple />
+          <label class="check-inline">
+            <input id="coupleRemoveGreen" type="checkbox" checked />
+            कपल फोटो का हरा (Green) बैकग्राउंड हटाकर होटल लगाएँ
+          </label>
         </div>
 
         <button id="genBtn" class="btn" onclick="generatePreview()">✨ सैंपल जैसी प्रमोशन पोस्ट जनरेट करें</button>
@@ -467,7 +496,6 @@
           } else if (greenExcess > 10 && g > 55) {
             const alphaFactor = 1 - (greenExcess - 10) / 18;
             d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, alphaFactor)));
-            // Despill green edge
             d[i + 1] = Math.min(g, maxRB + 6);
           }
         }
@@ -594,7 +622,6 @@
       ctx.font = 'italic 800 28px system-ui, sans-serif';
       const tokens = buildHighlightedWords(text, highlightPhrase);
 
-      // Wrap tokens into lines
       const maxInnerW = maxW - 58;
       const lines = [];
       let curLine = [];
@@ -649,7 +676,6 @@
       ctx.fillStyle = '#ffffff';
       ctx.fill();
 
-      // Draw each line token-by-token so brand name is ALWAYS red + underlined
       ctx.textAlign = 'left';
       const spaceW = ctx.measureText(' ').width;
       lines.forEach((lineTokens, idx) => {
@@ -868,17 +894,14 @@
       const isGreen = removeGreen && isGreenScreenImage(bg);
 
       if (isGreen) {
-        // 1A. Green-screen couple: put warm hotel lounge behind & position couple BELOW top bubbles!
         drawWarmHotelBackdrop(ctx, backdropImg || roomImg, dims);
         const cutout = removeChromaOrFlatBg(bg);
         const availH = dims.h - 210;
         const scale = Math.min((dims.w * 0.96) / cutout.width, availH / cutout.height);
         const cw = cutout.width * scale;
         const ch = cutout.height * scale;
-        // Place heads safely below y=178 (below top speech bubbles!)
         ctx.drawImage(cutout, (dims.w - cw) / 2, 178, cw, ch);
       } else {
-        // 1B. Full scene AI couple: create soft blurred top band so bubbles don't cover faces!
         const topHeadroom = 155;
         ctx.save();
         ctx.filter = 'blur(16px) brightness(0.92)';
@@ -892,7 +915,6 @@
         const bh = bg.height * scale;
         ctx.drawImage(bg, (dims.w - bw) / 2, topHeadroom, bw, bh);
 
-        // Soft blend seam at topHeadroom
         const seamGrad = ctx.createLinearGradient(0, topHeadroom - 20, 0, topHeadroom + 55);
         seamGrad.addColorStop(0, 'rgba(245, 198, 120, 0.25)');
         seamGrad.addColorStop(1, 'rgba(245, 198, 120, 0)');
@@ -900,7 +922,6 @@
         ctx.fillRect(0, topHeadroom - 20, dims.w, 75);
       }
 
-      // 2. Bottom red curved banner wave
       ctx.save();
       const waveGrad = ctx.createLinearGradient(0, dims.h - 285, 0, dims.h);
       waveGrad.addColorStop(0, 'rgba(185, 28, 28, 0.94)');
@@ -916,19 +937,16 @@
       ctx.fill();
       ctx.restore();
 
-      // 3. Top Dialogue Bubbles + Red Hearts (kept compact at y=16 so faces are 100% visible!)
       if (bubbles[0]) drawAgencyBubble(ctx, bubbles[0], 20, 16, dims.w * 0.42, 'down-right', '');
       drawHeart(ctx, dims.w * 0.505, 24, 30, false);
       drawHeart(ctx, dims.w * 0.49, 102, 22, false);
       if (bubbles[1]) drawAgencyBubble(ctx, bubbles[1], dims.w - dims.w * 0.43 - 20, 16, dims.w * 0.43, 'down-left', biz);
 
-      // 4. Left 4 Yellow Feature Pills + Bottom-Left Room Circle
       const circleR = 124;
       const circleCY = dims.h - 144;
       drawFeaturePills(ctx, features, 24, circleCY - circleR - 20);
       drawRoomCircle(ctx, roomImg, 146, circleCY, circleR);
 
-      // 5. Bottom-Center Auto-Trimmed Big Logo + Tagline + Golden Swoosh
       const useLogoTransparent = document.getElementById('logoTransparent').checked;
       if (logoImg) {
         const trimmedLogo = prepareLogoCanvas(logoImg, useLogoTransparent);
@@ -964,7 +982,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // 6. Bottom-Right Yellow Starburst Sticker
       drawStarburstSticker(ctx, stickerText, dims.w - 146, dims.h - 146, 128);
 
       return canvas.toDataURL('image/png');
@@ -1065,7 +1082,43 @@
       else if (ratioEl.value === '9:16') ratioEl.value = '1:1';
     }
 
-    async function callAiBackend(prompts, model, ratio) {
+    async function imgElementToSafeDataUrl(imgEl) {
+      const src = imgEl?.src || '';
+      if (!src) throw new Error('Puter AI ने खाली फोटो भेजी।');
+      if (src.startsWith('data:')) return src;
+      try {
+        const res = await fetch(src);
+        const blob = await res.blob();
+        return await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = reject;
+          r.readAsDataURL(blob);
+        });
+      } catch {
+        return src;
+      }
+    }
+
+    async function generateWithPuter(prompts, puterModel) {
+      if (typeof puter === 'undefined' || !puter?.ai?.txt2img) {
+        throw new Error('Puter AI स्क्रिप्ट लोड नहीं हो सकी। इंटरनेट चेक करें।');
+      }
+      const images = [];
+      for (let i = 0; i < prompts.length; i++) {
+        let imgEl;
+        try {
+          imgEl = await puter.ai.txt2img(prompts[i], { model: puterModel });
+        } catch (err) {
+          // Retry once with default Puter model if specific model fails
+          imgEl = await puter.ai.txt2img(prompts[i]);
+        }
+        images.push(await imgElementToSafeDataUrl(imgEl));
+      }
+      return { images, warnings: [] };
+    }
+
+    async function generateWithCloudflare(prompts, model, ratio) {
       const cfRes = await fetch('/api/generate-images', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1081,11 +1134,34 @@
         const errText = await cfRes.text();
         let errMsg = `HTTP ${cfRes.status}`;
         try { errMsg = JSON.parse(errText).error || errMsg; } catch {}
-        throw new Error(`Cloudflare AI Error: ${errMsg}`);
+        throw new Error(errMsg);
       }
       const data = await cfRes.json();
       if (!data.images?.length) throw new Error(data.error || 'AI से कोई फोटो नहीं मिली।');
       return data;
+    }
+
+    async function callAiBackend(prompts, cfModel, ratio) {
+      const engine = document.getElementById('aiEngine').value;
+
+      if (engine === 'puter-flux') {
+        return generateWithPuter(prompts, 'black-forest-labs/flux-schnell');
+      }
+      if (engine === 'puter-gpt') {
+        return generateWithPuter(prompts, 'gpt-image-2.6-flare');
+      }
+      if (engine === 'cloudflare') {
+        return generateWithCloudflare(prompts, cfModel, ratio);
+      }
+
+      // Auto mode: try Cloudflare first, automatically fall back to Puter AI if quota is over
+      try {
+        return await generateWithCloudflare(prompts, cfModel, ratio);
+      } catch (cfErr) {
+        const res = await generateWithPuter(prompts, 'black-forest-labs/flux-schnell');
+        res.warnings = [`Cloudflare कोटा पूरा होने पर Puter AI से बनाया गया (${cfErr.message.slice(0, 45)}...)`];
+        return res;
+      }
     }
 
     async function generatePreview() {
@@ -1112,7 +1188,7 @@
       btn.disabled = true;
       btn.textContent = '⏳ आपका एड पोस्टर बन रहा है...';
       captionBox.textContent = '⏳ कैप्शन तैयार हो रहा है...';
-      grid.innerHTML = '<div class="preview-img">⏳ AI से कपल फोटो और एड पोस्टर बन रहे हैं (15-20 सेकंड)...</div>';
+      grid.innerHTML = '<div class="preview-img">⏳ AI से कपल फोटो और एड पोस्टर बन रहे हैं (15-25 सेकंड)...</div>';
 
       try {
         let dialoguePairs = DEFAULT_DIALOGUES.map((pair) => [
@@ -1189,7 +1265,6 @@
           roomImgs = [await loadImg(roomData.images[0])];
         }
 
-        // If user uploaded green-screen couple photo, also prepare warm hotel backdrop
         let backdropImg = roomImgs[0] || null;
         if (coupleFiles.length > 0 && type === 'agency' && !backdropImg) {
           const bgData = await callAiBackend([`Warm luxury modern hotel lounge sofa interior with soft golden bokeh lamps, blurred background, no people, no text`], model, ratio);
@@ -1299,3 +1374,6 @@
   </script>
 </body>
 </html>
+```
+
+अपडेट करके चलाइए और बताइए **Puter AI** से बनी हुई नई फोटो कैसी आई! 😍

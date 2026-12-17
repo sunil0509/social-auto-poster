@@ -1,28 +1,3 @@
-पकड़ा गया!! 😊 आपने जो लिखा है उसमें साफ दिख रहा है:
-`index.html — 32 minutes ago`
-यानी आपकी **नई फाइल अभी तक GitHub पर सेव ही नहीं हुई थी**, अभी भी 32 मिनट पहले वाली पुरानी फाइल ही डली है!
-
-अब **Notepad को छोड़िए**—हम सीधे GitHub पर 30 सेकंड में बदलते हैं (पेंसिल ढूँढने की भी ज़रूरत नहीं है!):
-
----
-
-### बस ये 4 आसान कदम कीजिए:
-
-1. अपने Chrome में ऊपर एड्रेस बार में ठीक यह लिंक खोल लें *(यह आपको सीधे `index.html` बदलने वाले बॉक्स में ले जाएगा)*:
-   👉 **`https://github.com/sunil0509/social-auto-poster/edit/main/index.html`**
-2. जब कोड वाला बॉक्स खुल जाए, तो उसके अंदर एक बार क्लिक करें:
-   - कीबोर्ड से **`Ctrl + A`** दबाएँ *(सारा पुराना कोड चुन जाएगा)*
-   - फिर **`Delete`** या **`Backspace`** दबा दें *(पूरा बॉक्स खाली हो जाएगा)*।
-3. अब नीचे दिए नए कोड बॉक्स के ऊपर दाईं तरफ **`Copy`** बटन पर क्लिक करें → वापस GitHub के खाली बॉक्स में क्लिक करके **`Ctrl + V`** से पेस्ट कर दें।
-4. ऊपर दाईं तरफ हरे रंग के **`Commit changes...`** बटन पर क्लिक करें → फिर छोटे डिब्बे में दोबारा **`Commit changes`** दबा दें।
-
-**बस 30–40 सेकंड रुकें**, फिर अपनी वेबसाइट **`https://social-auto-poster.pages.dev/`** पर जाकर **`Ctrl + Shift + R`** दबाएँ — नया **Ad Studio (पीला बटन)** आ जाएगा!
-
----
-
-### यहाँ से नया कोड Copy करें:
-
-```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -190,7 +165,7 @@
         <h1>Social Auto Poster — Ad Studio</h1>
         <p>सैंपल जैसा प्रोफेशनल कपल एड, रूम सर्कल, फीचर बैज और ऑटो कैप्शन जनरेटर</p>
       </div>
-      <span class="badge">✨ Agency Ad Mode Ready</span>
+      <span class="badge">✨ Agency Ad Mode v2</span>
     </header>
 
     <div class="grid">
@@ -274,7 +249,7 @@
             <input id="logoUpload" type="file" accept="image/*" onchange="saveLogo(this)" />
             <label class="check-inline">
               <input id="logoTransparent" type="checkbox" checked />
-              लोगो का सफेद/काला बैकग्राउंड हटाएँ
+              लोगो का बैकग्राउंड व खाली जगह ऑटो-हटाएँ
             </label>
           </div>
 
@@ -287,9 +262,12 @@
 
         <div class="row">
           <div>
-            <label for="coupleUpload">अपनी कपल/मॉडल फोटो (वैकल्पिक)</label>
+            <label for="coupleUpload">अपनी कपल/मॉडल फोटो (वैकल्पिक — खाली छोड़ने पर AI बनाएगा)</label>
             <input id="coupleUpload" type="file" accept="image/*" multiple />
-            <p class="hint" style="margin-top:4px;">खाली छोड़ने पर AI हर बार नया इंडियन कपल बनाएगा!</p>
+            <label class="check-inline">
+              <input id="coupleRemoveGreen" type="checkbox" checked />
+              कपल फोटो का हरा (Green) बैकग्राउंड हटाकर होटल लगाएँ
+            </label>
           </div>
           <div>
             <label for="geminiKey">Gemini API Key (वैकल्पिक — हर दिन नए डायलॉग के लिए)</label>
@@ -417,7 +395,7 @@
       const reader = new FileReader();
       reader.onload = async () => {
         const img = await loadImg(reader.result);
-        const maxSide = 600;
+        const maxSide = 700;
         const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
         const c = document.createElement('canvas');
         c.width = Math.round(img.width * ratio);
@@ -450,7 +428,24 @@
       });
     }
 
-    function makeTransparentCanvas(img) {
+    function isGreenScreenImage(img) {
+      const c = document.createElement('canvas');
+      c.width = 40;
+      c.height = 40;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 40, 40);
+      const d = ctx.getImageData(0, 0, 40, 40).data;
+      let greenCorners = 0;
+      const pts = [0, 39, 40 * 10, 40 * 10 + 39];
+      for (const p of pts) {
+        const i = p * 4;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        if (g > r * 1.15 && g > b * 1.15 && g > 65) greenCorners++;
+      }
+      return greenCorners >= 2;
+    }
+
+    function removeChromaOrFlatBg(img) {
       const off = document.createElement('canvas');
       off.width = img.width;
       off.height = img.height;
@@ -458,22 +453,74 @@
       octx.drawImage(img, 0, 0);
       const imgData = octx.getImageData(0, 0, off.width, off.height);
       const d = imgData.data;
+
       const bgR = d[0], bgG = d[1], bgB = d[2], bgA = d[3];
-      if (bgA > 200) {
-        const isGreenBg = bgG > bgR * 1.15 && bgG > bgB * 1.15 && bgG > 70;
+      const isGreen = isGreenScreenImage(img);
+
+      if (isGreen) {
         for (let i = 0; i < d.length; i += 4) {
           const r = d[i], g = d[i + 1], b = d[i + 2];
-          if (isGreenBg && g > r * 1.12 && g > b * 1.12 && g > 65) {
+          const maxRB = Math.max(r, b);
+          const greenExcess = g - maxRB;
+          if (greenExcess > 28 && g > 70) {
             d[i + 3] = 0;
-          } else {
-            const dist = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
-            if (dist < 32) d[i + 3] = 0;
-            else if (dist < 62) d[i + 3] = Math.round(((dist - 32) / 30) * d[i + 3]);
+          } else if (greenExcess > 10 && g > 55) {
+            const alphaFactor = 1 - (greenExcess - 10) / 18;
+            d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, alphaFactor)));
+            // Despill green edge
+            d[i + 1] = Math.min(g, maxRB + 6);
           }
+        }
+        octx.putImageData(imgData, 0, 0);
+      } else if (bgA > 200) {
+        for (let i = 0; i < d.length; i += 4) {
+          const dist = Math.abs(d[i] - bgR) + Math.abs(d[i + 1] - bgG) + Math.abs(d[i + 2] - bgB);
+          if (dist < 30) d[i + 3] = 0;
+          else if (dist < 58) d[i + 3] = Math.round(((dist - 30) / 28) * d[i + 3]);
         }
         octx.putImageData(imgData, 0, 0);
       }
       return off;
+    }
+
+    function trimCanvas(sourceCanvas) {
+      const w = sourceCanvas.width;
+      const h = sourceCanvas.height;
+      const ctx = sourceCanvas.getContext('2d');
+      const d = ctx.getImageData(0, 0, w, h).data;
+      let minX = w, minY = h, maxX = -1, maxY = -1;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const alpha = d[(y * w + x) * 4 + 3];
+          if (alpha > 18) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX || maxY < minY) return sourceCanvas;
+      const tw = maxX - minX + 1;
+      const th = maxY - minY + 1;
+      const out = document.createElement('canvas');
+      out.width = tw;
+      out.height = th;
+      out.getContext('2d').drawImage(sourceCanvas, minX, minY, tw, th, 0, 0, tw, th);
+      return out;
+    }
+
+    function prepareLogoCanvas(logoImg, removeBg) {
+      let c;
+      if (removeBg) {
+        c = removeChromaOrFlatBg(logoImg);
+      } else {
+        c = document.createElement('canvas');
+        c.width = logoImg.width;
+        c.height = logoImg.height;
+        c.getContext('2d').drawImage(logoImg, 0, 0);
+      }
+      return trimCanvas(c);
     }
 
     function wrapTextLines(ctx, text, maxWidth, maxLines = 4) {
@@ -519,12 +566,52 @@
       ctx.restore();
     }
 
+    function buildHighlightedWords(text, biz) {
+      const tokens = (text || '').trim().split(/\s+/).map((w) => ({ text: w, hl: false }));
+      const bizWords = (biz || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const clean = (s) => s.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]/g, '');
+
+      if (bizWords.length > 0) {
+        const cleanBiz = bizWords.map(clean).filter(Boolean);
+        for (let i = 0; i <= tokens.length - cleanBiz.length; i++) {
+          let match = true;
+          for (let j = 0; j < cleanBiz.length; j++) {
+            if (clean(tokens[i + j].text) !== cleanBiz[j]) {
+              match = false;
+              break;
+            }
+          }
+          if (match) {
+            for (let j = 0; j < cleanBiz.length; j++) tokens[i + j].hl = true;
+          }
+        }
+      }
+      return tokens;
+    }
+
     function drawAgencyBubble(ctx, text, x, y, maxW, tailDir = 'down-right', highlightPhrase = '') {
       ctx.save();
-      ctx.font = 'italic 800 31px system-ui, sans-serif';
-      const lines = wrapTextLines(ctx, text, maxW - 64, 4);
-      const lineH = 38;
-      const padY = 26;
+      ctx.font = 'italic 800 28px system-ui, sans-serif';
+      const tokens = buildHighlightedWords(text, highlightPhrase);
+
+      // Wrap tokens into lines
+      const maxInnerW = maxW - 58;
+      const lines = [];
+      let curLine = [];
+      for (const tok of tokens) {
+        const testStr = [...curLine, tok].map((t) => t.text).join(' ');
+        if (ctx.measureText(testStr).width > maxInnerW && curLine.length > 0) {
+          lines.push(curLine);
+          curLine = [tok];
+          if (lines.length >= 3) break;
+        } else {
+          curLine.push(tok);
+        }
+      }
+      if (curLine.length > 0 && lines.length < 4) lines.push(curLine);
+
+      const lineH = 34;
+      const padY = 22;
       const boxW = maxW;
       const boxH = Math.max(2, lines.length) * lineH + padY * 2;
       const cx = x + boxW / 2;
@@ -533,27 +620,27 @@
       const ry = boxH / 2;
 
       ctx.shadowColor = 'rgba(0,0,0,0.4)';
-      ctx.shadowBlur = 14;
+      ctx.shadowBlur = 12;
 
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.shadowBlur = 0;
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 4.5;
       ctx.strokeStyle = '#111827';
       ctx.stroke();
 
       const tailX = tailDir === 'down-right' ? cx + rx * 0.25 : cx - rx * 0.25;
-      const tipX = tailDir === 'down-right' ? cx + rx * 0.48 : cx - rx * 0.48;
+      const tipX = tailDir === 'down-right' ? cx + rx * 0.45 : cx - rx * 0.45;
       ctx.beginPath();
-      ctx.moveTo(tailX - 18, cy + ry - 7);
-      ctx.quadraticCurveTo(tipX, cy + ry + 34, tipX, cy + ry + 36);
-      ctx.quadraticCurveTo(tailX + 20, cy + ry + 10, tailX + 20, cy + ry - 7);
+      ctx.moveTo(tailX - 15, cy + ry - 6);
+      ctx.quadraticCurveTo(tipX, cy + ry + 26, tipX, cy + ry + 28);
+      ctx.quadraticCurveTo(tailX + 17, cy + ry + 8, tailX + 17, cy + ry - 6);
       ctx.closePath();
       ctx.fillStyle = '#ffffff';
       ctx.fill();
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 4.5;
       ctx.strokeStyle = '#111827';
       ctx.stroke();
 
@@ -562,25 +649,32 @@
       ctx.fillStyle = '#ffffff';
       ctx.fill();
 
-      ctx.textAlign = 'center';
-      const hlLower = highlightPhrase.trim().toLowerCase();
-      lines.forEach((ln, idx) => {
-        const ty = y + padY + 30 + idx * lineH;
-        const lnLower = ln.toLowerCase();
-        if (hlLower && lnLower.includes(hlLower)) {
-          ctx.fillStyle = '#dc2626';
-          ctx.fillText(ln, cx, ty);
-          const tw = ctx.measureText(ln).width;
-          ctx.strokeStyle = '#dc2626';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(cx - tw / 2, ty + 5);
-          ctx.lineTo(cx + tw / 2, ty + 5);
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = '#111827';
-          ctx.fillText(ln, cx, ty);
-        }
+      // Draw each line token-by-token so brand name is ALWAYS red + underlined
+      ctx.textAlign = 'left';
+      const spaceW = ctx.measureText(' ').width;
+      lines.forEach((lineTokens, idx) => {
+        const ty = y + padY + 26 + idx * lineH;
+        const fullLineStr = lineTokens.map((t) => t.text).join(' ');
+        const totalW = ctx.measureText(fullLineStr).width;
+        let curX = cx - totalW / 2;
+
+        lineTokens.forEach((tok, tIdx) => {
+          const wWidth = ctx.measureText(tok.text).width;
+          if (tok.hl) {
+            ctx.fillStyle = '#dc2626';
+            ctx.fillText(tok.text, curX, ty);
+            ctx.strokeStyle = '#dc2626';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(curX, ty + 5);
+            ctx.lineTo(curX + wWidth + (tIdx < lineTokens.length - 1 && lineTokens[tIdx + 1].hl ? spaceW : 0), ty + 5);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = '#111827';
+            ctx.fillText(tok.text, curX, ty);
+          }
+          curX += wWidth + spaceW;
+        });
       });
 
       ctx.restore();
@@ -737,7 +831,30 @@
       ctx.restore();
     }
 
-    async function composeAgencyAd(bgSrc, roomImg, logoImg, ratio, bubbles, biz, features, tagline, stickerText) {
+    function drawWarmHotelBackdrop(ctx, backdropImg, dims) {
+      if (backdropImg) {
+        ctx.save();
+        ctx.filter = 'blur(8px) brightness(0.88)';
+        const s = Math.max((dims.w + 40) / backdropImg.width, (dims.h + 40) / backdropImg.height);
+        ctx.drawImage(backdropImg, (dims.w - backdropImg.width * s) / 2, (dims.h - backdropImg.height * s) / 2, backdropImg.width * s, backdropImg.height * s);
+        ctx.restore();
+
+        const warmTint = ctx.createLinearGradient(0, 0, 0, dims.h);
+        warmTint.addColorStop(0, 'rgba(251, 191, 36, 0.12)');
+        warmTint.addColorStop(1, 'rgba(15, 23, 42, 0.35)');
+        ctx.fillStyle = warmTint;
+        ctx.fillRect(0, 0, dims.w, dims.h);
+      } else {
+        const bgGrad = ctx.createRadialGradient(dims.w * 0.5, dims.h * 0.35, 80, dims.w * 0.5, dims.h * 0.5, dims.w * 0.85);
+        bgGrad.addColorStop(0, '#fef3c7');
+        bgGrad.addColorStop(0.55, '#d97706');
+        bgGrad.addColorStop(1, '#451a03');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, dims.w, dims.h);
+      }
+    }
+
+    async function composeAgencyAd(bgSrc, roomImg, backdropImg, logoImg, ratio, bubbles, biz, features, tagline, stickerText) {
       const dims = ratio === '9:16' ? { w: 1080, h: 1920 } : (ratio === '4:5' ? { w: 1080, h: 1350 } : { w: 1080, h: 1080 });
       const canvas = document.createElement('canvas');
       canvas.width = dims.w;
@@ -747,18 +864,51 @@
       ctx.imageSmoothingQuality = 'high';
 
       const bg = await loadImg(bgSrc);
-      const scale = Math.max(dims.w / bg.width, dims.h / bg.height);
-      const bw = bg.width * scale;
-      const bh = bg.height * scale;
-      ctx.drawImage(bg, (dims.w - bw) / 2, (dims.h - bh) * 0.45, bw, bh);
+      const removeGreen = document.getElementById('coupleRemoveGreen').checked;
+      const isGreen = removeGreen && isGreenScreenImage(bg);
 
+      if (isGreen) {
+        // 1A. Green-screen couple: put warm hotel lounge behind & position couple BELOW top bubbles!
+        drawWarmHotelBackdrop(ctx, backdropImg || roomImg, dims);
+        const cutout = removeChromaOrFlatBg(bg);
+        const availH = dims.h - 210;
+        const scale = Math.min((dims.w * 0.96) / cutout.width, availH / cutout.height);
+        const cw = cutout.width * scale;
+        const ch = cutout.height * scale;
+        // Place heads safely below y=178 (below top speech bubbles!)
+        ctx.drawImage(cutout, (dims.w - cw) / 2, 178, cw, ch);
+      } else {
+        // 1B. Full scene AI couple: create soft blurred top band so bubbles don't cover faces!
+        const topHeadroom = 155;
+        ctx.save();
+        ctx.filter = 'blur(16px) brightness(0.92)';
+        const bgScaleFull = Math.max((dims.w + 40) / bg.width, (dims.h + 40) / bg.height);
+        ctx.drawImage(bg, (dims.w - bg.width * bgScaleFull) / 2, -20, bg.width * bgScaleFull, bg.height * bgScaleFull);
+        ctx.restore();
+
+        const targetH = dims.h - topHeadroom;
+        const scale = Math.max(dims.w / bg.width, targetH / bg.height);
+        const bw = bg.width * scale;
+        const bh = bg.height * scale;
+        ctx.drawImage(bg, (dims.w - bw) / 2, topHeadroom, bw, bh);
+
+        // Soft blend seam at topHeadroom
+        const seamGrad = ctx.createLinearGradient(0, topHeadroom - 20, 0, topHeadroom + 55);
+        seamGrad.addColorStop(0, 'rgba(245, 198, 120, 0.25)');
+        seamGrad.addColorStop(1, 'rgba(245, 198, 120, 0)');
+        ctx.fillStyle = seamGrad;
+        ctx.fillRect(0, topHeadroom - 20, dims.w, 75);
+      }
+
+      // 2. Bottom red curved banner wave
       ctx.save();
-      const waveGrad = ctx.createLinearGradient(0, dims.h - 270, 0, dims.h);
-      waveGrad.addColorStop(0, 'rgba(153, 27, 27, 0.92)');
-      waveGrad.addColorStop(1, 'rgba(69, 10, 10, 0.98)');
+      const waveGrad = ctx.createLinearGradient(0, dims.h - 285, 0, dims.h);
+      waveGrad.addColorStop(0, 'rgba(185, 28, 28, 0.94)');
+      waveGrad.addColorStop(0.5, 'rgba(127, 29, 29, 0.98)');
+      waveGrad.addColorStop(1, 'rgba(69, 10, 10, 1)');
       ctx.beginPath();
       ctx.moveTo(0, dims.h - 175);
-      ctx.quadraticCurveTo(dims.w * 0.5, dims.h - 295, dims.w, dims.h - 175);
+      ctx.quadraticCurveTo(dims.w * 0.5, dims.h - 305, dims.w, dims.h - 175);
       ctx.lineTo(dims.w, dims.h);
       ctx.lineTo(0, dims.h);
       ctx.closePath();
@@ -766,31 +916,34 @@
       ctx.fill();
       ctx.restore();
 
-      if (bubbles[0]) drawAgencyBubble(ctx, bubbles[0], 22, 24, dims.w * 0.415, 'down-right', '');
-      drawHeart(ctx, dims.w * 0.505, 42, 34, false);
-      drawHeart(ctx, dims.w * 0.49, 128, 24, false);
-      if (bubbles[1]) drawAgencyBubble(ctx, bubbles[1], dims.w - dims.w * 0.425 - 22, 24, dims.w * 0.425, 'down-left', biz);
+      // 3. Top Dialogue Bubbles + Red Hearts (kept compact at y=16 so faces are 100% visible!)
+      if (bubbles[0]) drawAgencyBubble(ctx, bubbles[0], 20, 16, dims.w * 0.42, 'down-right', '');
+      drawHeart(ctx, dims.w * 0.505, 24, 30, false);
+      drawHeart(ctx, dims.w * 0.49, 102, 22, false);
+      if (bubbles[1]) drawAgencyBubble(ctx, bubbles[1], dims.w - dims.w * 0.43 - 20, 16, dims.w * 0.43, 'down-left', biz);
 
+      // 4. Left 4 Yellow Feature Pills + Bottom-Left Room Circle
       const circleR = 124;
       const circleCY = dims.h - 144;
-      drawFeaturePills(ctx, features, 24, circleCY - circleR - 22);
+      drawFeaturePills(ctx, features, 24, circleCY - circleR - 20);
       drawRoomCircle(ctx, roomImg, 146, circleCY, circleR);
 
+      // 5. Bottom-Center Auto-Trimmed Big Logo + Tagline + Golden Swoosh
       const useLogoTransparent = document.getElementById('logoTransparent').checked;
       if (logoImg) {
-        const lSource = useLogoTransparent ? makeTransparentCanvas(logoImg) : logoImg;
-        const maxLW = 390;
-        const maxLH = 175;
-        const lScale = Math.min(maxLW / logoImg.width, maxLH / logoImg.height);
-        const lw = logoImg.width * lScale;
-        const lh = logoImg.height * lScale;
+        const trimmedLogo = prepareLogoCanvas(logoImg, useLogoTransparent);
+        const maxLW = 410;
+        const maxLH = 165;
+        const lScale = Math.min(maxLW / trimmedLogo.width, maxLH / trimmedLogo.height);
+        const lw = trimmedLogo.width * lScale;
+        const lh = trimmedLogo.height * lScale;
         ctx.save();
-        ctx.shadowColor = 'rgba(0,0,0,0.5)';
-        ctx.shadowBlur = 12;
-        ctx.drawImage(lSource, dims.w / 2 - lw / 2, dims.h - 86 - lh, lw, lh);
+        ctx.shadowColor = 'rgba(0,0,0,0.55)';
+        ctx.shadowBlur = 14;
+        ctx.drawImage(trimmedLogo, dims.w / 2 - lw / 2, dims.h - 90 - lh, lw, lh);
         ctx.restore();
       } else {
-        drawDefaultBrandBadge(ctx, biz, dims.w / 2, dims.h - 82);
+        drawDefaultBrandBadge(ctx, biz, dims.w / 2, dims.h - 84);
       }
 
       ctx.save();
@@ -811,6 +964,7 @@
       ctx.stroke();
       ctx.restore();
 
+      // 6. Bottom-Right Yellow Starburst Sticker
       drawStarburstSticker(ctx, stickerText, dims.w - 146, dims.h - 146, 128);
 
       return canvas.toDataURL('image/png');
@@ -851,10 +1005,11 @@
 
       if (logoImg) {
         const useLogoTransparent = document.getElementById('logoTransparent').checked;
-        const lSrc = useLogoTransparent ? makeTransparentCanvas(logoImg) : logoImg;
-        const lw = dims.w * 0.2;
-        const lh = (logoImg.height / logoImg.width) * lw;
-        ctx.drawImage(lSrc, dims.w - lw - 42, dims.h - lh - 42, lw, lh);
+        const trimmed = prepareLogoCanvas(logoImg, useLogoTransparent);
+        const maxW = 240, maxH = 140;
+        const s = Math.min(maxW / trimmed.width, maxH / trimmed.height);
+        const lw = trimmed.width * s, lh = trimmed.height * s;
+        ctx.drawImage(trimmed, dims.w - lw - 44, dims.h - lh - 44, lw, lh);
       }
       return canvas.toDataURL('image/png');
     }
@@ -966,10 +1121,10 @@
         ]);
 
         let couplePrompts = [
-          `Realistic commercial photography of a happy smiling young Indian couple sitting together on a cozy sofa in a warm luxury hotel lounge, looking at each other warmly, generous headroom space at top of frame, warm golden ambient lights, DSLR 50mm, no text, no watermark`,
-          `Realistic commercial photography of a cheerful Indian couple relaxing in a bright modern luxury hotel room, holding coffee mugs, smiling naturally, generous space above their heads, warm sunlight, ultra realistic, no text, no watermark`,
-          `Realistic lifestyle photo of a well-dressed Indian couple checking into a modern boutique hotel lobby, happy smiling faces, warm ambient lighting, wide medium shot with space above heads, no text, no watermark`,
-          `Realistic candid photo of a happy young Indian family or couple sitting comfortably in a luxury hotel suite sofa, warm inviting interior lights, plenty of headroom above heads, sharp focus, no text`
+          `Medium wide commercial photography of a happy smiling young Indian couple sitting relaxed together on a cozy sofa in a warm luxury hotel lounge, smart casual outfits, looking warmly at each other, upper 30% of image is empty warm hotel wall above their heads, DSLR 50mm, no text, no watermark`,
+          `Medium wide commercial photography of a cheerful Indian couple relaxing on a sofa in a bright luxury hotel suite, holding coffee mugs, smiling naturally, generous empty wall space above their heads, warm sunlight, ultra realistic, no text, no watermark`,
+          `Medium wide lifestyle photo of a well-dressed smiling Indian couple sitting in a cozy boutique hotel lounge, warm golden ambient lights, generous space above heads, ultra detailed realistic faces, no text, no watermark`,
+          `Medium wide candid photo of a happy young Indian couple enjoying coffee in a luxury hotel room sofa, warm lamps, upper third of image empty warm background above heads, sharp focus, no text`
         ];
 
         if (apiKey) {
@@ -1034,6 +1189,13 @@
           roomImgs = [await loadImg(roomData.images[0])];
         }
 
+        // If user uploaded green-screen couple photo, also prepare warm hotel backdrop
+        let backdropImg = roomImgs[0] || null;
+        if (coupleFiles.length > 0 && type === 'agency' && !backdropImg) {
+          const bgData = await callAiBackend([`Warm luxury modern hotel lounge sofa interior with soft golden bokeh lamps, blurred background, no people, no text`], model, ratio);
+          backdropImg = await loadImg(bgData.images[0]);
+        }
+
         const composedImages = [];
         for (let i = 0; i < heroSrcs.length; i++) {
           const roomImg = roomImgs.length ? roomImgs[i % roomImgs.length] : null;
@@ -1042,7 +1204,7 @@
           } else {
             const pair = dialoguePairs[i % dialoguePairs.length];
             composedImages.push(
-              await composeAgencyAd(heroSrcs[i], roomImg, logoImg, ratio, pair, biz, features, tagline, stickerText)
+              await composeAgencyAd(heroSrcs[i], roomImg, backdropImg, logoImg, ratio, pair, biz, features, tagline, stickerText)
             );
           }
         }
@@ -1137,6 +1299,3 @@
   </script>
 </body>
 </html>
-```
-
-बस ये 4 कदम करके **`https://social-auto-poster.pages.dev/`** को Refresh (`Ctrl + Shift + R`) कीजिए और बताइए कैसा बना! 😊

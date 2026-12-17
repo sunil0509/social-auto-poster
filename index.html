@@ -1,10 +1,29 @@
+समझ गया! आपको **100% हूबहू यही स्टाइल** चाहिए—वही **टेढ़े-मोटे कॉमिक बबल्स (बाहरी मोशन लाइन्स + बड़े इमोजी + लाल हाईलाइट शब्द)**, वही **पीले रंग का नीचे-दायाँ बबल ऊपर जाती नोक के साथ**, वही **होटल रिसेप्शन की दीवार पर चमकता घर वाला लोगो + पीली किरणें**, और नीचे वही **असली लकड़ी के तख्तों (Wooden Planks) से बना 3D House Logo + लाल खिड़की + कटा हुआ सुनहरा रिबन + कोनों में पीले स्टार और किरणें**! 🔥
+
+मैंने अब पूरे **Canvas डिज़ाइन इंजन** को एक-एक बारीकी के साथ **100% इसी सैंपल की कॉपी** में बदल दिया है:
+1. **सैंपल जैसे हूबहू 4 Speech Bubbles:**
+   - बबल्स के बाहर **ब्लैक कॉमिक मोशन लाइन्स** (जो हाथ से बने कॉमिक जैसा लुक देती हैं)।
+   - **बड़े इमोजी (`🤔`, `❤️`, `😳`, `😍`)** बिल्कुल सैंपल की जगह पर।
+   - किसी भी शब्द को **लाल रंग** में करने के लिए बस उसके दोनों तरफ `*` लगा दें (जैसे `*Hotel*` या `*Sukoon*`)—वह अपने आप बोल्ड लाल दिखेगा!
+2. **हूबहू 3D Wooden Plank House Logo:**
+   - अब फ्लैट तिकोने की जगह **लकड़ी के 5 तख्तों (Wood Planks + Grain + Nails)** से बना घर, ऊपर **लाल छत + 4 खानों वाली सफेद खिड़की**, मोटी **सफेद 3D आउटलाइन में `Hotel GS Home`**, नीचे **नॉच वाला सुनहरा रिबन (`Stay Smart... Feel the Difference...`)**, और दोनों तरफ **पीली कॉमिक किरणें व सितारे (`✦`)**!
+3. **रिसेप्शन दीवार पर चमकता लोगो:** अगर आप अपनी HD Character फोटो अपलोड करेंगे, तो पीछे होटल की दीवार पर भी बिल्कुल सैंपल जैसा **चमकता `Hotel GS Home` वॉल साइन + पीली किरणें** अपने आप बन जाएँगी!
+
+---
+
+### बस 30 सेकंड में `index.html` अपडेट करें:
+
+1. एडिट लिंक खोलें: 👉 **`https://github.com/sunil0509/social-auto-poster/edit/main/index.html`**
+2. **`Ctrl + A`** → **`Delete`** → नीचे वाला पूरा कोड **Copy → Paste → Commit changes** कर दें।
+3. **30 सेकंड बाद** **`https://social-auto-poster.pages.dev/`** को **`Ctrl + Shift + R`** से Refresh करके चलाएँ!
+
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Auto Poster — FLUX.2 HD & Comic Studio</title>
-  <script src="https://js.puter.com/v2/"></script>
+  <title>Social Auto Poster — Exact Sample Style Studio</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -33,9 +52,9 @@
     header h1 { font-size: 1.35rem; font-weight: 700; }
     header p { color: var(--muted); font-size: 0.9rem; }
     .badge {
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: rgba(250, 204, 21, 0.16);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.4);
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -227,42 +246,40 @@
   <div class="container">
     <header>
       <div>
-        <h1>Social Auto Poster — FLUX.2 HD &amp; Comic Studio</h1>
-        <p>नया Cloudflare FLUX.2 Klein + HD Character अपलोड + 100% फ्री Speech-Bubble पोस्टर</p>
+        <h1>Social Auto Poster — Exact Sample Style Studio</h1>
+        <p>बिल्कुल आपके सैंपल जैसा कॉमिक बबल, 3D वुडन प्लांक लोगो, चमकता वॉल साइन और HD Character</p>
       </div>
-      <span class="badge">⚡ FLUX.2 Klein + Free AI</span>
+      <span class="badge">🔥 1:1 Exact Sample Replica</span>
     </header>
 
     <div class="grid">
       <section class="card">
-        <h2>1. अपनी कहानी, Character और AI इंजन चुनें</h2>
+        <h2>1. अपनी कहानी, Character और सैंपल स्टाइल चुनें</h2>
 
         <div class="row">
           <div>
             <label for="contentType">पोस्ट का स्टाइल</label>
             <select id="contentType" onchange="syncAspectRatio()">
-              <option value="sample-comic" selected>🔥 Sample Style Comic Ad (4 बबल + वुडन लोगो)</option>
-              <option value="story-comic">📖 Pure Story Comic (कहानी के मुताबिक)</option>
+              <option value="sample-comic" selected>🔥 Exact Sample Style (4 बबल + वुडन प्लांक लोगो)</option>
               <option value="canva">🖼️ Canva Branded Poster (गोल्डन फ्रेम)</option>
               <option value="reel">🎬 AI Reel / Video (.webm)</option>
             </select>
           </div>
           <div>
-            <label for="aiEngine">AI इंजन चुनें</label>
+            <label for="aiEngine">AI इंजन चुनें (जब अपनी BG/Character न डालें)</label>
             <select id="aiEngine">
               <option value="auto-free" selected>🔄 Auto Free (पहले Cloudflare FLUX.2, फिर Pollinations)</option>
               <option value="@cf/black-forest-labs/flux-2-klein-9b">💎 Cloudflare FLUX.2 Klein 9B (सबसे शार्प HD)</option>
-              <option value="@cf/black-forest-labs/flux-2-klein-4b">⚡ Cloudflare FLUX.2 Klein 4B (ज़्यादा फ्री फोटो/दिन)</option>
+              <option value="@cf/black-forest-labs/flux-2-klein-4b">⚡ Cloudflare FLUX.2 Klein 4B (ज़्यादा फ्री फोटो)</option>
               <option value="@cf/black-forest-labs/flux-1-schnell">☁️ Cloudflare FLUX.1 Schnell</option>
               <option value="pollinations">🌸 Pollinations Free AI (बिना Cloudflare लिमिट)</option>
             </select>
-            <p class="hint" style="margin-top:4px;">Cloudflare के 10,000 फ्री पॉइंट्स रोज़ सुबह 5:30 AM पर रिसेट होते हैं।</p>
           </div>
         </div>
 
-        <!-- Sharp Character & Background Upload Box -->
+        <!-- Character & Background Upload -->
         <div class="char-box">
-          <div style="font-weight:700; color:#facc15; font-size:0.9rem;">🎭 अपनी HD Character फोटो लगाएँ (वैकल्पिक — 100% क्रिस्टल-क्लियर चेहरा)</div>
+          <div style="font-weight:700; color:#facc15; font-size:0.9rem;">🎭 अपनी HD Character फोटो लगाएँ (ताकि चेहरा बिल्कुल क्रिस्टल-क्लियर आए!)</div>
           <div class="row">
             <div>
               <label for="charUpload">Character / Couple फोटो (1 या 2 चुनें)</label>
@@ -294,24 +311,24 @@
           </div>
         </div>
 
-        <!-- Story Box -->
+        <!-- Story & 4 Sample Bubbles -->
         <div class="story-box">
           <div class="story-header">
-            <label for="storyInput" style="margin:0; color:#38bdf8; font-weight:700;">📖 अपनी कहानी / सीन लिखें:</label>
+            <label for="storyInput" style="margin:0; color:#38bdf8; font-weight:700;">📖 अपनी कहानी लिखें (या नीचे 4 बबल्स में सीधे डायलॉग बदलें):</label>
             <button type="button" class="mini-btn" onclick="fillSampleStory()">💡 सैंपल कहानी भरें</button>
           </div>
-          <textarea id="storyInput" rows="3" placeholder="यहाँ अपनी कहानी लिखें..." onchange="saveFields()">एक लड़का सिर खुजलाते हुए कंफ्यूज होकर बोलता है कि कोई भी होटल ले लेते हैं, सब रूम एक जैसे होते हैं। लड़की मुस्कुराकर होटल रिसेप्शन की तरफ इशारा करते हुए बोलती है कि Hotel GS Home चलो जहाँ रूम के साथ सुकून, 100% सेफ्टी और प्राइवेसी भी मिलती है।</textarea>
+          <textarea id="storyInput" rows="3" placeholder="यहाँ अपनी कहानी लिखें..." onchange="saveFields()">एक लड़का सूट में सिर खुजलाते हुए कंफ्यूज होकर पूछता है कि कोई भी होटल ले लेते हैं, रूम तो रूम ही होता है ना? लड़की मुस्कुराकर उसकी तरफ इशारा करती है और बताती है कि Hotel GS Home चलो जहाँ रूम के साथ सुकून, क्लीन रूम, 100% सेफ्टी, प्राइवेसी और टॉप कम्फर्ट भी मिलता है!</textarea>
 
           <details open>
-            <summary style="cursor:pointer; font-size:0.83rem; color:#facc15; font-weight:600;">💬 4 बबल के डायलॉग लिखें / एडिट करें</summary>
+            <summary style="cursor:pointer; font-size:0.83rem; color:#facc15; font-weight:600;">💬 4 कॉमिक बबल (किसी शब्द को *लाल* करने के लिए *शब्द* लिखें!)</summary>
             <div class="row" style="margin-top:8px;">
               <div>
                 <label for="b1Input">Bubble 1 (बायाँ ऊपर - सफेद)</label>
-                <input id="b1Input" type="text" value="Yaar... Hotel koi vi le lete hain... Room to Room hi hota hai na? 🤔" onchange="saveFields()" />
+                <input id="b1Input" type="text" value="Yaar... *Hotel* koi vi le lete hain... *Room to Room* hi hota hai na? 🤔" onchange="saveFields()" />
               </div>
               <div>
                 <label for="b2Input">Bubble 2 (दायाँ ऊपर - सफेद)</label>
-                <input id="b2Input" type="text" value="Oh Really? 😉 Fir chalo GS Home... Jahan Sukoon bhi milta hai! ❤️" onchange="saveFields()" />
+                <input id="b2Input" type="text" value="Oh Really? 😏 Fir chalo *GS Home*... Jahan Room ke saath *Sukoon* bhi milta hai! ❤️" onchange="saveFields()" />
               </div>
             </div>
             <div class="row" style="margin-top:8px;">
@@ -324,6 +341,10 @@
                 <input id="b4Input" type="text" value="Haan ji! Clean Room, 100% Safety, Privacy aur Top Comfort! 😍" onchange="saveFields()" />
               </div>
             </div>
+            <label class="check-inline" style="margin-top:6px;">
+              <input id="useStoryToRewriteBubbles" type="checkbox" />
+              कहानी के हिसाब से AI से नए 4 बबल लिखवाएँ (वरना ऊपर लिखे 4 बबल ही लगेंगे)
+            </label>
           </details>
         </div>
 
@@ -333,7 +354,7 @@
             <input id="bizName" type="text" value="Hotel GS Home" onchange="saveFields()" />
           </div>
           <div>
-            <label for="tagline">नीचे की टैगलाइन</label>
+            <label for="tagline">नीचे रिबन की टैगलाइन</label>
             <input id="tagline" type="text" value="Stay Smart... Feel the Difference..." onchange="saveFields()" />
           </div>
         </div>
@@ -354,17 +375,23 @@
         </div>
 
         <div>
-          <label for="geminiKey">Gemini API Key (वैकल्पिक — कहानी से ऑटो डायलॉग निकालने के लिए)</label>
+          <label for="geminiKey">Gemini API Key (वैकल्पिक — जब कहानी से ऑटो नए डायलॉग बनवाने हों)</label>
           <input id="geminiKey" type="password" placeholder="AIza... (वैकल्पिक)" onchange="localStorage.setItem('sap_gemini_key', this.value.trim())" />
         </div>
 
-        <label class="check-inline">
-          <input id="showWoodenPlaque" type="checkbox" checked />
-          नीचे सैंपल जैसा 3D वुडन लोगो ("Hotel GS Home") और टैगलाइन लगाएँ
-        </label>
+        <div class="row">
+          <label class="check-inline">
+            <input id="showWoodenPlaque" type="checkbox" checked />
+            नीचे 3D वुडन प्लांक लोगो + गोल्डन रिबन लगाएँ
+          </label>
+          <label class="check-inline">
+            <input id="showWallSign" type="checkbox" checked />
+            दीवार पर चमकता "Hotel GS Home" साइन दिखाएँ
+          </label>
+        </div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button id="genBtn" class="btn" style="flex:1; min-width:220px;" onclick="generatePreview()">🔥 HD पोस्टर जनरेट करें</button>
+          <button id="genBtn" class="btn" style="flex:1; min-width:220px;" onclick="generatePreview()">🔥 सैंपल स्टाइल पोस्टर जनरेट करें</button>
           <button type="button" class="btn btn-blue" style="flex:1; min-width:220px;" onclick="copyNanoBananaPrompt()">📋 Gemini / Meta AI Prompt कॉपी करें</button>
         </div>
 
@@ -374,13 +401,13 @@
       <section class="card">
         <h2>2. वीकली कंटेंट मिक्स (सेव रहता है)</h2>
         <div class="schedule-grid" id="scheduleGrid">
-          <div class="day-box" data-day="mon"><strong>सोमवार</strong><select onchange="saveSchedule()"><option>Sample Comic Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
-          <div class="day-box" data-day="tue"><strong>मंगलवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>Sample Comic Ad</option><option>AI Reel</option></select></div>
-          <div class="day-box" data-day="wed"><strong>बुधवार</strong><select onchange="saveSchedule()"><option>Sample Comic Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
-          <div class="day-box" data-day="thu"><strong>गुरुवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Sample Comic Ad</option><option>Canva पोस्टर</option></select></div>
-          <div class="day-box" data-day="fri"><strong>शुक्रवार</strong><select onchange="saveSchedule()"><option>Sample Comic Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
-          <div class="day-box" data-day="sat"><strong>शनिवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>AI Reel</option><option>Sample Comic Ad</option></select></div>
-          <div class="day-box" data-day="sun"><strong>रविवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Sample Comic Ad</option><option>Canva पोस्टर</option></select></div>
+          <div class="day-box" data-day="mon"><strong>सोमवार</strong><select onchange="saveSchedule()"><option>Exact Sample Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="tue"><strong>मंगलवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>Exact Sample Ad</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="wed"><strong>बुधवार</strong><select onchange="saveSchedule()"><option>Exact Sample Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="thu"><strong>गुरुवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Exact Sample Ad</option><option>Canva पोस्टर</option></select></div>
+          <div class="day-box" data-day="fri"><strong>शुक्रवार</strong><select onchange="saveSchedule()"><option>Exact Sample Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="sat"><strong>शनिवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>AI Reel</option><option>Exact Sample Ad</option></select></div>
+          <div class="day-box" data-day="sun"><strong>रविवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Exact Sample Ad</option><option>Canva पोस्टर</option></select></div>
         </div>
 
         <h2 style="margin-top:6px;">3. जुड़े हुए Facebook &amp; Instagram अकाउंट्स</h2>
@@ -404,7 +431,7 @@
     <section class="card">
       <h2>4. लाइव प्रीव्यू और डाउनलोड</h2>
       <div id="previewGrid" class="preview-grid">
-        <div class="preview-img">यहाँ आपका FLUX.2 HD / Character कॉमिक पोस्टर दिखेगा। ऊपर पीला बटन दबाएँ!</div>
+        <div class="preview-img">यहाँ आपका सैंपल जैसा पोस्टर दिखेगा। ऊपर पीला बटन दबाएँ!</div>
       </div>
       <div id="captionBox" class="caption-box">कैप्शन और हैशटैग यहाँ दिखेंगे...</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -547,7 +574,7 @@
     function fillSampleStory() {
       const biz = document.getElementById('bizName').value.trim() || 'Hotel GS Home';
       const samples = [
-        `एक लड़का सिर खुजलाते हुए कंफ्यूज होकर बोलता है कि कोई भी होटल ले लेते हैं, सब रूम एक जैसे होते हैं। लड़की मुस्कुराकर होटल रिसेप्शन की तरफ इशारा करते हुए बोलती है कि ${biz} चलो जहाँ रूम के साथ सुकून, 100% सेफ्टी और प्राइवेसी भी मिलती है।`,
+        `एक लड़का सूट में सिर खुजलाते हुए कंफ्यूज होकर पूछता है कि कोई भी होटल ले लेते हैं, रूम तो रूम ही होता है ना? लड़की मुस्कुराकर उसकी तरफ इशारा करती है और बताती है कि ${biz} चलो जहाँ रूम के साथ सुकून, क्लीन रूम, 100% सेफ्टी, प्राइवेसी और टॉप कम्फर्ट भी मिलता है!`,
         `तेज़ बारिश में दो दोस्त कार से सफर करते हुए थक गए। पहला दोस्त बोला यार बहुत नींद आ रही है, कोई साफ होटल बता! दूसरा दोस्त मुस्कुराकर बोला चलो ${biz} चलते हैं, एकदम घर जैसा आराम मिलेगा!`,
         `वीकेंड पर एक कपल ट्रैवल कर रहा है। लड़का पूछता है साफ और सेफ होटल कहाँ मिलेगा। लड़की खुश होकर ${biz} दिखाती है और बताती है कि यहाँ स्मार्ट स्टे और बेस्ट रेट दोनों मिलते हैं!`
       ];
@@ -679,28 +706,26 @@
       return trimCanvas(off);
     }
 
-    async function extractStoryPlan(story, biz, features, customBubbles, apiKey, type, hasUploadedChars) {
-      const hasCustom = customBubbles.some((b) => b.trim().length > 0);
-
-      const prompt = `Convert this story into an advertising/comic visual plan.
+    async function extractStoryPlan(story, biz, features, customBubbles, apiKey, hasUploadedChars, rewriteFromStory) {
+      const prompt = `Convert this story into an advertising/comic visual plan matching the reference layout.
 Story: "${story}"
 Brand: "${biz}"
 Features: "${features}"
-${hasUploadedChars ? 'Note: User is uploading their own character photo, so scenePrompt should ONLY describe a bright luxury hotel/story background with NO people in it.' : ''}
+${hasUploadedChars ? 'Note: User uploaded their own characters, so scenePrompt must describe ONLY an empty warm sunlit luxury hotel reception lobby background with blurred wooden wall, NO people, NO text.' : 'Note: Describe waist-up commercial studio photography in a warm sunlit luxury hotel reception lobby: on left a stylish Indian man in dark suit scratching his head with confused smile looking right, on right a smiling stylish Indian woman in blazer pointing playfully left toward him, generous empty space in corners for speech bubbles, NO text, NO speech bubbles.'}
 
 Return ONLY valid JSON:
 {
-  "scenePrompt": "English description for image generator (NO text, NO words, NO speech bubbles inside image).",
+  "scenePrompt": "Detailed English image prompt (NO text, NO words, NO speech bubbles)",
   "caption": "Catchy Hindi/Hinglish Instagram caption with emojis and 5 hashtags",
   "bubbles": [
-    "Bubble 1 short Hinglish/Hindi dialogue (max 9 words) with 1 emoji",
-    "Bubble 2 short Hinglish/Hindi reply (max 9 words) with 1 emoji",
-    "Bubble 3 short reaction (max 5 words) with 1 emoji",
-    "Bubble 4 key benefit highlight (max 8 words) with 1 emoji"
+    "Bubble 1 short Hinglish/Hindi dialogue (max 10 words, mark 1-2 key words with *word* for red highlight) + 1 emoji",
+    "Bubble 2 short Hinglish/Hindi reply (max 10 words, mark brand/key words with *word*) + 1 emoji",
+    "Bubble 3 short 3-word reaction + 1 emoji",
+    "Bubble 4 key benefits highlight (max 8 words) + 1 emoji"
   ]
 }`;
 
-      if (apiKey) {
+      if (apiKey && rewriteFromStory) {
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST',
@@ -714,40 +739,29 @@ Return ONLY valid JSON:
           const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed.scenePrompt) {
-              if (hasCustom) parsed.bubbles = customBubbles;
-              return parsed;
-            }
+            if (parsed.scenePrompt) return parsed;
           }
         } catch {}
       }
 
-      const isSampleHotel = type === 'sample-comic' || story.toLowerCase().includes('hotel') || story.includes('होटल');
-      let scenePrompt;
-      if (hasUploadedChars) {
-        scenePrompt = isSampleHotel
-          ? `Bright warm sunlit luxury hotel reception lobby interior with wooden desk, warm golden ambient lights, blurred bokeh background, architectural interior photography, EMPTY room with NO people, NO text, NO watermark`
-          : `Bright warm scenic background matching this story: ${story.slice(0, 150)}. Atmospheric lighting, EMPTY background with NO people, NO text, NO watermark`;
-      } else {
-        scenePrompt = isSampleHotel
-          ? `Bright warm sunlit luxury hotel reception lobby background, waist-up medium close-up commercial photo of two expressive stylish young Indian professionals in smart dark blazers: man on left scratching head with confused questioning smile looking right, woman on right smiling pointing playfully toward him, crisp DSLR 85mm commercial photography, generous open space in corners, NO text, NO speech bubbles`
-          : `Vibrant commercial comic-style photo illustrating: ${story.slice(0, 180)}. Expressive Indian characters waist-up, bright warm lighting, generous open space in corners, NO text, NO speech bubbles`;
-      }
+      const scenePrompt = hasUploadedChars
+        ? `Bright warm sunlit luxury hotel reception lobby interior with blurred wooden reception wall and warm golden bokeh ambient lights, architectural photography, EMPTY lobby with NO people, NO text, NO letters, NO watermark`
+        : `High-resolution vibrant commercial studio photograph in a bright sunlit luxury hotel reception lobby with warm wooden wall behind. Waist-up two expressive stylish young Indian professionals in tailored dark blazers reacting to each other: on the left, a handsome young Indian man in black suit and tie scratching the back of his head with a confused half-smile looking right; on the right, a smiling young Indian woman in dark navy blazer pointing her index finger toward him. Generous clear space in all 4 corners for speech bubbles, sharp DSLR 85mm focus, NO text, NO words, NO speech bubbles`;
 
       let bubbles = customBubbles;
-      if (!hasCustom) {
+      if (rewriteFromStory) {
         const cleanParts = story.split(/[।.!?\n]+/).map((s) => s.trim()).filter(Boolean);
         bubbles = [
-          cleanParts[0]?.split(/\s+/).slice(0, 8).join(' ') + ' 🤔' || `Yaar... Kaunsa ${biz} lein? 🤔`,
-          cleanParts[1]?.split(/\s+/).slice(0, 8).join(' ') + ' 😍' || `Chalo ${biz}... Best Hai! ❤️`,
-          'Sach mein? 😳',
-          `${features || 'Clean Room, 100% Safety & Comfort!'} 😍`
+          (cleanParts[0]?.split(/\s+/).slice(0, 9).join(' ') || `Yaar... *Hotel* koi vi le lete hain?`) + ' 🤔',
+          (cleanParts[1]?.split(/\s+/).slice(0, 9).join(' ') || `Fir chalo *${biz}*... *Sukoon* bhi milta hai!`) + ' ❤️',
+          'Matlab? Sukoon bhi? 😳',
+          `Haan ji! ${features || 'Clean Room, 100% Safety, Privacy aur Top Comfort!'} 😍`
         ];
       }
 
       return {
         scenePrompt,
-        caption: `✨ ${biz} ✨\n${document.getElementById('tagline').value.trim()}\n\n📖 ${story.slice(0, 130)}${story.length > 130 ? '...' : ''}\n\n✅ ${features}\n\n#${biz.replace(/\s+/g, '')} #HotelStay #CoupleFriendly #SafeStay #Trending`,
+        caption: `✨ ${biz} ✨\n${document.getElementById('tagline').value.trim()}\n\n📖 ${story.slice(0, 140)}${story.length > 140 ? '...' : ''}\n\n✅ ${features}\n\nअभी बुकिंग के लिए DM करें! 💬\n#${biz.replace(/\s+/g, '')} #HotelStay #Sukoon #CoupleFriendly #SafeStay`,
         bubbles
       };
     }
@@ -759,7 +773,6 @@ Return ONLY valid JSON:
       if (engine.startsWith('@cf/')) {
         return { src: await fetchCloudflareImage(scenePrompt, engine, ratio), warning: '' };
       }
-      // auto-free: try Cloudflare FLUX.2 Klein 4B first, fall back to Pollinations
       try {
         return {
           src: await fetchCloudflareImage(scenePrompt, '@cf/black-forest-labs/flux-2-klein-4b', ratio),
@@ -807,175 +820,452 @@ Return ONLY valid JSON:
       return data.images[0];
     }
 
-    function drawSampleComicBubble(ctx, text, x, y, maxW, tailDir, isYellow, highlightWords) {
-      if (!text || !text.trim()) return;
+    // Glowing reception wall sign behind couple (exact match to sample!)
+    function drawGlowingWallSign(ctx, biz, dims) {
+      const cx = dims.w * 0.56;
+      const y = dims.h * 0.25;
       ctx.save();
-      ctx.font = 'italic 800 25px system-ui, -apple-system, "Noto Sans Devanagari", sans-serif';
 
-      const words = text.trim().split(/\s+/);
-      const hlSet = new Set(highlightWords.map((w) => w.toLowerCase()));
-      const tokens = words.map((w) => {
-        const clean = w.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]/g, '');
-        return { text: w, hl: !isYellow && (hlSet.has(clean) || clean === 'hotel' || clean === 'sukoon' || clean === 'gs' || clean === 'home') };
-      });
+      // Warm dark wood reception panel
+      const panelGrad = ctx.createRadialGradient(cx, y + 30, 20, cx, y + 30, 210);
+      panelGrad.addColorStop(0, 'rgba(120, 53, 15, 0.72)');
+      panelGrad.addColorStop(1, 'rgba(69, 26, 3, 0)');
+      ctx.fillStyle = panelGrad;
+      ctx.fillRect(cx - 230, y - 100, 460, 260);
 
-      const padX = 24;
-      const padY = 16;
-      const maxInnerW = maxW - padX * 2;
-      const lines = [];
-      let cur = [];
-      for (const tok of tokens) {
-        const test = [...cur, tok].map((t) => t.text).join(' ');
-        if (ctx.measureText(test).width > maxInnerW && cur.length > 0) {
-          lines.push(cur);
-          cur = [tok];
-          if (lines.length >= 3) break;
-        } else {
-          cur.push(tok);
-        }
-      }
-      if (cur.length > 0 && lines.length < 4) lines.push(cur);
-
-      const lineH = 31;
-      const boxH = Math.max(1, lines.length) * lineH + padY * 2;
-      const cx = x + maxW / 2;
-      const cy = y + boxH / 2;
-      const rx = maxW / 2;
-      const ry = boxH / 2;
-      const fillCol = isYellow ? '#fde047' : '#ffffff';
-
-      ctx.shadowColor = 'rgba(0,0,0,0.38)';
-      ctx.shadowBlur = 12;
-
+      // Glowing white house roof line
+      ctx.shadowColor = 'rgba(255, 237, 213, 0.9)';
+      ctx.shadowBlur = 18;
+      ctx.strokeStyle = 'rgba(255, 247, 237, 0.9)';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fillStyle = fillCol;
-      ctx.fill();
+      ctx.moveTo(cx - 105, y - 10);
+      ctx.lineTo(cx, y - 62);
+      ctx.lineTo(cx + 105, y - 10);
+      ctx.stroke();
+
+      // Glowing text "Hotel" / "GS Home"
+      const parts = biz.trim().split(' ');
+      const topW = parts.length > 1 ? parts[0] : '';
+      const mainW = parts.length > 1 ? parts.slice(1).join(' ') : biz;
+      ctx.fillStyle = 'rgba(255, 247, 237, 0.92)';
+      ctx.textAlign = 'center';
+      if (topW) {
+        ctx.font = '700 40px Georgia, serif';
+        ctx.fillText(topW, cx, y + 26);
+      }
+      ctx.font = '800 54px Georgia, serif';
+      ctx.fillText(mainW, cx, y + 82);
       ctx.shadowBlur = 0;
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#111827';
-      ctx.stroke();
 
-      ctx.beginPath();
-      if (tailDir === 'down-right') {
-        ctx.moveTo(cx + rx * 0.25, cy + ry - 5);
-        ctx.quadraticCurveTo(cx + rx * 0.45, cy + ry + 26, cx + rx * 0.50, cy + ry + 28);
-        ctx.quadraticCurveTo(cx + rx * 0.48, cy + ry + 5, cx + rx * 0.45, cy + ry - 5);
-      } else if (tailDir === 'down-left') {
-        ctx.moveTo(cx - rx * 0.25, cy + ry - 5);
-        ctx.quadraticCurveTo(cx - rx * 0.45, cy + ry + 26, cx - rx * 0.50, cy + ry + 28);
-        ctx.quadraticCurveTo(cx - rx * 0.48, cy + ry + 5, cx - rx * 0.45, cy + ry - 5);
-      } else if (tailDir === 'up-right') {
-        ctx.moveTo(cx + rx * 0.25, cy - ry + 5);
-        ctx.quadraticCurveTo(cx + rx * 0.48, cy - ry - 24, cx + rx * 0.54, cy - ry - 26);
-        ctx.quadraticCurveTo(cx + rx * 0.46, cy - ry - 4, cx + rx * 0.45, cy - ry + 5);
-      } else {
-        ctx.moveTo(cx - rx * 0.25, cy - ry + 5);
-        ctx.quadraticCurveTo(cx - rx * 0.48, cy - ry - 24, cx - rx * 0.54, cy - ry - 26);
-        ctx.quadraticCurveTo(cx - rx * 0.46, cy - ry - 4, cx - rx * 0.45, cy - ry + 5);
-      }
-      ctx.closePath();
-      ctx.fillStyle = fillCol;
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#111827';
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx - 3, ry - 3, 0, 0, Math.PI * 2);
-      ctx.fillStyle = fillCol;
-      ctx.fill();
-
-      ctx.textAlign = 'left';
-      const spaceW = ctx.measureText(' ').width;
-      lines.forEach((lineTokens, idx) => {
-        const ty = y + padY + 24 + idx * lineH;
-        const fullLineStr = lineTokens.map((t) => t.text).join(' ');
-        const totalW = ctx.measureText(fullLineStr).width;
-        let curX = cx - totalW / 2;
-
-        lineTokens.forEach((tok) => {
-          const wWidth = ctx.measureText(tok.text).width;
-          ctx.fillStyle = tok.hl ? '#dc2626' : '#111827';
-          ctx.fillText(tok.text, curX, ty);
-          curX += wWidth + spaceW;
-        });
+      // Yellow comic burst rays on left & right of roof sign (exact sample detail!)
+      ctx.fillStyle = '#fde047';
+      [[-1, cx - 100, y - 28], [1, cx + 105, y - 5]].forEach(([dir, bx, by]) => {
+        for (let r = -1; r <= 1; r++) {
+          ctx.beginPath();
+          const ang = r * 0.35 + (dir === -1 ? Math.PI * 0.82 : 0.05);
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(ang - 0.09) * 58, by + Math.sin(ang - 0.09) * 58);
+          ctx.lineTo(bx + Math.cos(ang + 0.09) * 58, by + Math.sin(ang + 0.09) * 58);
+          ctx.closePath();
+          ctx.fill();
+        }
       });
 
       ctx.restore();
     }
 
-    function drawWoodenHousePlaque(ctx, biz, tagline, dims) {
+    // Parse *red* markers & separate big trailing emoji
+    function parseBubbleContent(rawText, isYellow, hlWords) {
+      let text = (rawText || '').trim();
+      let bigEmoji = '';
+
+      // Extract trailing emoji if present at the very end
+      const emojiMatch = text.match(/(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*$/u);
+      if (emojiMatch) {
+        bigEmoji = emojiMatch[1];
+        text = text.slice(0, emojiMatch.index).trim();
+      }
+
+      const rawWords = text.split(/\s+/).filter(Boolean);
+      const hlSet = new Set(hlWords.map((w) => w.toLowerCase()));
+      let inRed = false;
+
+      const tokens = rawWords.map((w) => {
+        let word = w;
+        let hl = false;
+        const startsStar = word.startsWith('*');
+        const endsStar = word.endsWith('*');
+        if (startsStar) {
+          inRed = true;
+          word = word.slice(1);
+        }
+        if (inRed) hl = true;
+        if (endsStar) {
+          word = word.slice(0, -1);
+          inRed = false;
+        }
+        const clean = word.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]/g, '');
+        if (!isYellow && (hlSet.has(clean) || clean === 'hotel' || clean === 'sukoon' || clean === 'gs' || clean === 'home')) {
+          hl = true;
+        }
+        return { text: word, hl: isYellow ? false : hl };
+      });
+
+      return { tokens, bigEmoji };
+    }
+
+    // Exact Sample Comic Bubble Renderer (Outer motion lines, curved horn tail, big emoji, condensed italic!)
+    function drawExactSampleBubble(ctx, rawText, cfg, hlWords) {
+      if (!rawText || !rawText.trim()) return;
+      const { x, y, w, h, tail, isYellow, emojiMode, motionSide } = cfg;
+      const { tokens, bigEmoji } = parseBubbleContent(rawText, isYellow, hlWords);
+      const fillCol = isYellow ? '#f6e71d' : '#ffffff';
+
+      ctx.save();
+      ctx.font = 'italic 800 28px system-ui, -apple-system, "Noto Sans Devanagari", sans-serif';
+
+      // Wrap lines inside ~82% of oval width
+      const maxInnerW = w * 0.80;
+      const lines = [];
+      let cur = [];
+      for (const tok of tokens) {
+        const test = [...cur, tok].map((t) => t.text).join(' ');
+        if (ctx.measureText(test).width * 0.92 > maxInnerW && cur.length > 0) {
+          lines.push(cur);
+          cur = [tok];
+          if (lines.length >= 4) break;
+        } else {
+          cur.push(tok);
+        }
+      }
+      if (cur.length > 0 && lines.length < 5) lines.push(cur);
+
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      const rx = w / 2;
+      const ry = h / 2;
+
+      // Drop shadow
+      ctx.shadowColor = 'rgba(0,0,0,0.36)';
+      ctx.shadowBlur = 14;
+
+      // Main oval
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = fillCol;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = '#0f172a';
+      ctx.stroke();
+
+      // Exact curved comic horn tail
+      ctx.beginPath();
+      if (tail === 'b1') {
+        // Top-left bubble curving down-right toward man's head
+        ctx.moveTo(cx - rx * 0.25, cy + ry - 5);
+        ctx.quadraticCurveTo(cx - rx * 0.10, cy + ry + 36, cx + rx * 0.08, cy + ry + 42);
+        ctx.quadraticCurveTo(cx - rx * 0.02, cy + ry + 15, cx + rx * 0.02, cy + ry - 4);
+      } else if (tail === 'b2') {
+        // Top-right bubble curving down-left toward woman's head
+        ctx.moveTo(cx + rx * 0.25, cy + ry - 5);
+        ctx.quadraticCurveTo(cx + rx * 0.12, cy + ry + 36, cx - rx * 0.06, cy + ry + 44);
+        ctx.quadraticCurveTo(cx + rx * 0.04, cy + ry + 14, cx + rx * 0.02, cy + ry - 4);
+      } else if (tail === 'b3') {
+        // Mid-left bubble curving down-right
+        ctx.moveTo(cx + rx * 0.10, cy + ry - 5);
+        ctx.quadraticCurveTo(cx + rx * 0.30, cy + ry + 28, cx + rx * 0.42, cy + ry + 32);
+        ctx.quadraticCurveTo(cx + rx * 0.26, cy + ry + 10, cx + rx * 0.30, cy + ry - 5);
+      } else if (tail === 'b4') {
+        // Bottom-right yellow bubble sharp horn pointing UP toward woman!
+        ctx.moveTo(cx - rx * 0.08, cy - ry + 6);
+        ctx.quadraticCurveTo(cx - rx * 0.12, cy - ry - 36, cx - rx * 0.18, cy - ry - 44);
+        ctx.quadraticCurveTo(cx - rx * 0.02, cy - ry - 18, cx + rx * 0.08, cy - ry + 6);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fillCol;
+      ctx.fill();
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = '#0f172a';
+      ctx.stroke();
+
+      // Mask tail seam smoothly
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx - 3, ry - 3, 0, 0, Math.PI * 2);
+      ctx.fillStyle = fillCol;
+      ctx.fill();
+
+      // Outer hand-drawn comic accent lines (exact sample detail!)
+      if (motionSide === 'left') {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(cx, cy, rx + 10, Math.PI * 0.85, Math.PI * 1.15);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, rx + 16, Math.PI * 0.90, Math.PI * 1.08);
+        ctx.stroke();
+      } else if (motionSide === 'right') {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(cx, cy, rx + 10, -Math.PI * 0.15, Math.PI * 0.15);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, rx + 16, -Math.PI * 0.08, Math.PI * 0.08);
+        ctx.stroke();
+      }
+
+      // Draw condensed bold italic text centered inside oval
+      const lineH = 33;
+      const hasBottomEmoji = bigEmoji && emojiMode === 'bottom';
+      const totalTextH = lines.length * lineH + (hasBottomEmoji ? 44 : 0);
+      let startY = cy - totalTextH / 2 + 24;
+
+      const spaceW = ctx.measureText(' ').width * 0.92;
+      lines.forEach((lineTokens, idx) => {
+        const ty = startY + idx * lineH;
+        const fullW = lineTokens.reduce((acc, t) => acc + ctx.measureText(t.text).width * 0.92, 0) + spaceW * Math.max(0, lineTokens.length - 1);
+        let curX = cx - fullW / 2;
+
+        lineTokens.forEach((tok) => {
+          const wW = ctx.measureText(tok.text).width * 0.92;
+          ctx.save();
+          ctx.translate(curX, ty);
+          ctx.scale(0.92, 1);
+          ctx.fillStyle = tok.hl ? '#dc2626' : '#0f172a';
+          ctx.textAlign = 'left';
+          ctx.fillText(tok.text, 0, 0);
+          ctx.restore();
+          curX += wW + spaceW;
+        });
+      });
+
+      // Draw big expressive emoji
+      if (bigEmoji) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (emojiMode === 'bottom') {
+          ctx.font = '46px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+          ctx.fillText(bigEmoji, cx, startY + lines.length * lineH + 14);
+        } else if (emojiMode === 'rim') {
+          ctx.font = '56px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+          ctx.fillText(bigEmoji, cx + rx * 0.54, cy + ry * 0.72);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    // Draw 4-point comic star
+    function drawFourPointStar(ctx, x, y, r, fill) {
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.28;
+        const ang = (i * Math.PI) / 4;
+        const px = x + Math.cos(ang) * rad;
+        const py = y + Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0f172a';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // EXACT 3D Stacked Wooden Plank House Plaque + 4-Pane Window + Notched Ribbon + Bursts
+    function drawExactWoodenPlaque(ctx, biz, tagline, dims) {
       const cx = dims.w / 2;
       const bottomY = dims.h - 14;
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.55)';
-      ctx.shadowBlur = 18;
 
-      ctx.beginPath();
-      ctx.moveTo(cx - 265, bottomY - 125);
-      ctx.lineTo(cx, bottomY - 235);
-      ctx.lineTo(cx + 265, bottomY - 125);
-      ctx.lineTo(cx + 250, bottomY - 38);
-      ctx.lineTo(cx - 250, bottomY - 38);
-      ctx.closePath();
+      // House outline with stepped plank ends!
+      function tracePlankHouse() {
+        ctx.beginPath();
+        ctx.moveTo(cx, bottomY - 252);
+        ctx.lineTo(cx + 250, bottomY - 142);
+        ctx.lineTo(cx + 250, bottomY - 122);
+        ctx.lineTo(cx + 286, bottomY - 122);
+        ctx.lineTo(cx + 276, bottomY - 90);
+        ctx.lineTo(cx + 292, bottomY - 90);
+        ctx.lineTo(cx + 278, bottomY - 56);
+        ctx.lineTo(cx + 296, bottomY - 56);
+        ctx.lineTo(cx + 270, bottomY - 28);
+        ctx.lineTo(cx - 270, bottomY - 28);
+        ctx.lineTo(cx - 296, bottomY - 56);
+        ctx.lineTo(cx - 278, bottomY - 56);
+        ctx.lineTo(cx - 292, bottomY - 90);
+        ctx.lineTo(cx - 276, bottomY - 90);
+        ctx.lineTo(cx - 286, bottomY - 122);
+        ctx.lineTo(cx - 250, bottomY - 122);
+        ctx.lineTo(cx - 250, bottomY - 142);
+        ctx.closePath();
+      }
 
-      const woodGrad = ctx.createLinearGradient(0, bottomY - 235, 0, bottomY - 38);
-      woodGrad.addColorStop(0, '#f59e0b');
-      woodGrad.addColorStop(0.5, '#d97706');
-      woodGrad.addColorStop(1, '#92400e');
-      ctx.fillStyle = woodGrad;
+      // Drop shadow behind wood house
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 22;
+      tracePlankHouse();
+      ctx.fillStyle = '#b45309';
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      ctx.lineWidth = 6;
-      ctx.strokeStyle = '#78350f';
+      // Clip wood gradient, plank lines, wood grain & nail heads inside house
+      ctx.save();
+      tracePlankHouse();
+      ctx.clip();
+
+      const woodGrad = ctx.createLinearGradient(0, bottomY - 252, 0, bottomY - 28);
+      woodGrad.addColorStop(0, '#f59e0b');
+      woodGrad.addColorStop(0.35, '#d97706');
+      woodGrad.addColorStop(0.75, '#b45309');
+      woodGrad.addColorStop(1, '#78350f');
+      ctx.fillStyle = woodGrad;
+      ctx.fillRect(cx - 320, bottomY - 260, 640, 240);
+
+      // Horizontal wood plank seam lines
+      const plankYs = [bottomY - 190, bottomY - 156, bottomY - 122, bottomY - 90, bottomY - 56];
+      plankYs.forEach((py, idx) => {
+        ctx.strokeStyle = 'rgba(69, 26, 3, 0.72)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx - 310, py);
+        ctx.lineTo(cx + 310, py);
+        ctx.stroke();
+
+        // Subtle warm highlight below seam
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - 310, py + 2.5);
+        ctx.lineTo(cx + 310, py + 2.5);
+        ctx.stroke();
+
+        // Subtle wood grain waves
+        ctx.strokeStyle = 'rgba(92, 37, 6, 0.28)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - 240, py + 15);
+        ctx.quadraticCurveTo(cx - 80, py + (idx % 2 ? 10 : 20), cx + 110, py + 14);
+        ctx.stroke();
+      });
+
+      // Little nail dots on left & right plank edges
+      [bottomY - 106, bottomY - 73, bottomY - 42].forEach((ny) => {
+        [-264, 264].forEach((nx) => {
+          ctx.beginPath();
+          ctx.arc(cx + nx, ny, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#451a03';
+          ctx.fill();
+        });
+      });
+
+      ctx.restore();
+
+      // Dark wood outline
+      tracePlankHouse();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#451a03';
       ctx.stroke();
 
+      // Bold Red Pitched Roof Trim with White Edge
+      ctx.shadowColor = 'rgba(0,0,0,0.4)';
+      ctx.shadowBlur = 8;
       ctx.beginPath();
-      ctx.moveTo(cx - 280, bottomY - 118);
-      ctx.lineTo(cx, bottomY - 242);
-      ctx.lineTo(cx + 280, bottomY - 118);
-      ctx.lineWidth = 14;
+      ctx.moveTo(cx - 266, bottomY - 134);
+      ctx.lineTo(cx, bottomY - 262);
+      ctx.lineTo(cx + 266, bottomY - 134);
+      ctx.lineWidth = 16;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.beginPath();
+      ctx.moveTo(cx - 264, bottomY - 134);
+      ctx.lineTo(cx, bottomY - 260);
+      ctx.lineTo(cx + 264, bottomY - 134);
+      ctx.lineWidth = 11;
       ctx.strokeStyle = '#dc2626';
       ctx.stroke();
 
-      ctx.fillStyle = '#dc2626';
-      ctx.fillRect(cx - 18, bottomY - 208, 36, 28);
+      // 4-Pane Red Window at Roof Peak
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(cx - 13, bottomY - 203, 11, 8);
-      ctx.fillRect(cx + 2, bottomY - 203, 11, 8);
-      ctx.fillRect(cx - 13, bottomY - 192, 11, 8);
-      ctx.fillRect(cx + 2, bottomY - 192, 11, 8);
+      ctx.fillRect(cx - 22, bottomY - 225, 44, 34);
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(cx - 20, bottomY - 223, 40, 30);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(cx - 14, bottomY - 218, 12, 9);
+      ctx.fillRect(cx + 2, bottomY - 218, 12, 9);
+      ctx.fillRect(cx - 14, bottomY - 206, 12, 9);
+      ctx.fillRect(cx + 2, bottomY - 206, 12, 9);
 
+      // 3D Brand Text ("Hotel" + "GS Home") with thick white sticker outline!
       const parts = biz.trim().split(' ');
       const topWord = parts.length > 1 ? parts[0] : '';
       const mainWords = parts.length > 1 ? parts.slice(1).join(' ') : biz;
 
       ctx.textAlign = 'center';
+      ctx.lineJoin = 'round';
+
       if (topWord) {
-        ctx.font = '900 42px system-ui, sans-serif';
-        ctx.lineWidth = 8;
+        ctx.font = '900 46px system-ui, sans-serif';
+        ctx.shadowColor = 'rgba(0,0,0,0.5)';
+        ctx.shadowBlur = 8;
+        ctx.lineWidth = 10;
         ctx.strokeStyle = '#ffffff';
-        ctx.strokeText(topWord, cx, bottomY - 142);
-        ctx.fillStyle = '#dc2626';
-        ctx.fillText(topWord, cx, bottomY - 142);
+        ctx.strokeText(topWord, cx, bottomY - 148);
+        ctx.shadowBlur = 0;
+
+        const rGrad1 = ctx.createLinearGradient(0, bottomY - 188, 0, bottomY - 145);
+        rGrad1.addColorStop(0, '#ef4444');
+        rGrad1.addColorStop(1, '#991b1b');
+        ctx.fillStyle = rGrad1;
+        ctx.fillText(topWord, cx, bottomY - 148);
       }
 
-      ctx.font = '900 68px system-ui, sans-serif';
-      ctx.lineWidth = 10;
+      ctx.font = '900 84px system-ui, sans-serif';
+      ctx.shadowColor = 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = 12;
+      ctx.lineWidth = 14;
       ctx.strokeStyle = '#ffffff';
-      ctx.strokeText(mainWords, cx, bottomY - 72, 460);
-      ctx.fillStyle = '#b91c1c';
-      ctx.fillText(mainWords, cx, bottomY - 72, 460);
+      ctx.strokeText(mainWords, cx, bottomY - 72, 500);
+      ctx.shadowBlur = 0;
 
+      const rGrad2 = ctx.createLinearGradient(0, bottomY - 138, 0, bottomY - 68);
+      rGrad2.addColorStop(0, '#ef4444');
+      rGrad2.addColorStop(0.55, '#dc2626');
+      rGrad2.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = rGrad2;
+      ctx.fillText(mainWords, cx, bottomY - 72, 500);
+
+      // Notched Curved Golden Ribbon Banner Underneath!
+      const ry = bottomY - 50;
+      const rw = 305;
       ctx.shadowColor = 'rgba(0,0,0,0.45)';
       ctx.shadowBlur = 10;
+
       ctx.beginPath();
-      ctx.roundRect(cx - 275, bottomY - 52, 550, 46, 12);
-      const ribGrad = ctx.createLinearGradient(cx - 275, 0, cx + 275, 0);
+      ctx.moveTo(cx - rw, ry + 4);
+      ctx.quadraticCurveTo(cx, ry - 12, cx + rw, ry + 4);
+      ctx.lineTo(cx + rw - 16, ry + 24);
+      ctx.lineTo(cx + rw + 4, ry + 46);
+      ctx.quadraticCurveTo(cx, ry + 32, cx - rw - 4, ry + 46);
+      ctx.lineTo(cx - rw + 16, ry + 24);
+      ctx.closePath();
+
+      const ribGrad = ctx.createLinearGradient(cx - rw, 0, cx + rw, 0);
       ribGrad.addColorStop(0, '#f59e0b');
       ribGrad.addColorStop(0.5, '#fde047');
       ribGrad.addColorStop(1, '#f59e0b');
@@ -986,32 +1276,35 @@ Return ONLY valid JSON:
       ctx.strokeStyle = '#111827';
       ctx.stroke();
 
-      ctx.fillStyle = '#111827';
+      ctx.fillStyle = '#0f172a';
       ctx.font = 'italic 800 26px system-ui, sans-serif';
-      ctx.fillText(tagline, cx, bottomY - 20, 510);
+      ctx.fillText(tagline, cx, ry + 29, 530);
 
+      // Yellow Comic Burst Spikes + 4-Point Stars on Left & Right Corners!
       [-1, 1].forEach((dir) => {
         const bx = cx + dir * 320;
-        const by = bottomY - 55;
+        const by = bottomY - 54;
         ctx.fillStyle = '#fde047';
-        ctx.strokeStyle = '#111827';
-        ctx.lineWidth = 2.5;
-        for (let r = 0; r < 3; r++) {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.6;
+        for (let r = -1; r <= 1; r++) {
           ctx.beginPath();
-          const ang = (r - 1) * 0.35;
+          const ang = r * 0.36 + (dir === -1 ? Math.PI : 0);
           ctx.moveTo(bx, by);
-          ctx.lineTo(bx + dir * Math.cos(ang) * 75, by + Math.sin(ang) * 75 - 8);
-          ctx.lineTo(bx + dir * Math.cos(ang) * 75, by + Math.sin(ang) * 75 + 8);
+          ctx.lineTo(bx + Math.cos(ang - 0.10) * 82, by + Math.sin(ang - 0.10) * 82);
+          ctx.lineTo(bx + Math.cos(ang + 0.10) * 82, by + Math.sin(ang + 0.10) * 82);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
         }
+        drawFourPointStar(ctx, cx + dir * 355, bottomY - 98, 15, '#ffffff');
+        drawFourPointStar(ctx, cx + dir * 395, bottomY - 26, 11, '#fde047');
       });
 
       ctx.restore();
     }
 
-    async function composeSampleComic(bgSrc, charCutouts, bubbles, ratio, biz, tagline, showPlaque, blurBg, charZoom = 1, charOffsetY = 0) {
+    async function composeExactSample(bgSrc, charCutouts, bubbles, ratio, biz, tagline, showPlaque, showWallSign, blurBg, charZoom = 1, charOffsetY = 0) {
       const dims = ratio === '9:16' ? { w: 1080, h: 1920 } : (ratio === '4:5' ? { w: 1080, h: 1350 } : { w: 1080, h: 1080 });
       const canvas = document.createElement('canvas');
       canvas.width = dims.w;
@@ -1020,10 +1313,11 @@ Return ONLY valid JSON:
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
 
+      // 1. Bright Sunlit Reception Background
       const bg = await loadImg(bgSrc);
       ctx.save();
       if (blurBg && charCutouts.length > 0) {
-        ctx.filter = 'blur(4px) brightness(1.03) saturate(1.08)';
+        ctx.filter = 'blur(4px) brightness(1.04) saturate(1.1)';
       }
       const scale = Math.max((dims.w + 20) / bg.width, (dims.h + 20) / bg.height);
       const bw = bg.width * scale;
@@ -1031,17 +1325,23 @@ Return ONLY valid JSON:
       ctx.drawImage(bg, (dims.w - bw) / 2, (dims.h - bh) / 2, bw, bh);
       ctx.restore();
 
+      // 2. Glowing Wall Sign behind uploaded characters
+      if (showWallSign && charCutouts.length > 0) {
+        drawGlowingWallSign(ctx, biz, dims);
+      }
+
+      // 3. Sharp Uploaded Character Cutout(s)
       if (charCutouts.length === 1) {
         const chImg = charCutouts[0];
         const isFullBody = chImg.height > chImg.width * 1.15;
         const baseScale = isFullBody
-          ? Math.max((dims.w * 0.72) / chImg.width, (dims.h * 0.85) / chImg.height)
-          : Math.min((dims.w * 0.88) / chImg.width, (dims.h * 0.82) / chImg.height);
+          ? Math.max((dims.w * 0.78) / chImg.width, (dims.h * 0.88) / chImg.height)
+          : Math.min((dims.w * 0.92) / chImg.width, (dims.h * 0.84) / chImg.height);
         const s = baseScale * charZoom;
         const cw = chImg.width * s;
         const ch = chImg.height * s;
         const cx = (dims.w - cw) / 2;
-        const cy = (isFullBody ? 170 : dims.h - ch - 40) + charOffsetY;
+        const cy = (isFullBody ? 165 : dims.h - ch - 20) + charOffsetY;
 
         ctx.save();
         ctx.shadowColor = 'rgba(0,0,0,0.4)';
@@ -1050,20 +1350,20 @@ Return ONLY valid JSON:
         ctx.restore();
       } else if (charCutouts.length >= 2) {
         const slots = [
-          { img: charCutouts[0], centerX: dims.w * 0.28 },
-          { img: charCutouts[1], centerX: dims.w * 0.72 }
+          { img: charCutouts[0], centerX: dims.w * 0.27 },
+          { img: charCutouts[1], centerX: dims.w * 0.73 }
         ];
         slots.forEach((slot) => {
           const chImg = slot.img;
           const isFullBody = chImg.height > chImg.width * 1.15;
           const baseScale = isFullBody
-            ? Math.max((dims.w * 0.44) / chImg.width, (dims.h * 0.80) / chImg.height)
-            : Math.min((dims.w * 0.48) / chImg.width, (dims.h * 0.78) / chImg.height);
+            ? Math.max((dims.w * 0.48) / chImg.width, (dims.h * 0.82) / chImg.height)
+            : Math.min((dims.w * 0.50) / chImg.width, (dims.h * 0.80) / chImg.height);
           const s = baseScale * charZoom;
           const cw = chImg.width * s;
           const ch = chImg.height * s;
           const cx = slot.centerX - cw / 2;
-          const cy = (isFullBody ? 175 : dims.h - ch - 40) + charOffsetY;
+          const cy = (isFullBody ? 170 : dims.h - ch - 20) + charOffsetY;
 
           ctx.save();
           ctx.shadowColor = 'rgba(0,0,0,0.4)';
@@ -1073,14 +1373,36 @@ Return ONLY valid JSON:
         });
       }
 
+      // 4. Exact 4 Sample Bubbles
       const hlWords = biz.split(/\s+/);
-      if (bubbles[0]) drawSampleComicBubble(ctx, bubbles[0], 18, 18, dims.w * 0.43, 'down-right', false, hlWords);
-      if (bubbles[1]) drawSampleComicBubble(ctx, bubbles[1], dims.w - dims.w * 0.45 - 18, 18, dims.w * 0.45, 'down-left', false, hlWords);
-      if (bubbles[2]) drawSampleComicBubble(ctx, bubbles[2], 22, dims.h * 0.56, dims.w * 0.34, 'up-right', false, hlWords);
-      if (bubbles[3]) drawSampleComicBubble(ctx, bubbles[3], dims.w - dims.w * 0.39 - 22, dims.h * 0.53, dims.w * 0.39, 'up-left', true, hlWords);
+      if (bubbles[0]) {
+        drawExactSampleBubble(ctx, bubbles[0], {
+          x: 16, y: 14, w: dims.w * 0.42, h: 242,
+          tail: 'b1', isYellow: false, emojiMode: 'bottom', motionSide: 'left'
+        }, hlWords);
+      }
+      if (bubbles[1]) {
+        drawExactSampleBubble(ctx, bubbles[1], {
+          x: dims.w - dims.w * 0.44 - 16, y: 14, w: dims.w * 0.44, h: 256,
+          tail: 'b2', isYellow: false, emojiMode: 'bottom', motionSide: 'right'
+        }, hlWords);
+      }
+      if (bubbles[2]) {
+        drawExactSampleBubble(ctx, bubbles[2], {
+          x: 24, y: dims.h * 0.555, w: dims.w * 0.30, h: 175,
+          tail: 'b3', isYellow: false, emojiMode: 'bottom', motionSide: 'none'
+        }, hlWords);
+      }
+      if (bubbles[3]) {
+        drawExactSampleBubble(ctx, bubbles[3], {
+          x: dims.w - dims.w * 0.335 - 24, y: dims.h * 0.545, w: dims.w * 0.335, h: 218,
+          tail: 'b4', isYellow: true, emojiMode: 'rim', motionSide: 'none'
+        }, hlWords);
+      }
 
+      // 5. Exact 3D Wooden Plank House Plaque + Ribbon + Bursts
       if (showPlaque) {
-        drawWoodenHousePlaque(ctx, biz, tagline, dims);
+        drawExactWoodenPlaque(ctx, biz, tagline, dims);
       }
 
       return canvas.toDataURL('image/png');
@@ -1171,7 +1493,7 @@ Return ONLY valid JSON:
       const charZoom = zoomEl ? parseFloat(zoomEl.value) : 1;
       const charOffsetY = offEl ? parseFloat(offEl.value) : 0;
 
-      const outUrl = await composeSampleComic(
+      const outUrl = await composeExactSample(
         currentState.bgSrc,
         currentState.charCutouts,
         currentState.bubbles,
@@ -1179,6 +1501,7 @@ Return ONLY valid JSON:
         currentState.biz,
         currentState.tagline,
         currentState.showPlaque,
+        currentState.showWallSign,
         currentState.blurBg,
         charZoom,
         charOffsetY
@@ -1193,25 +1516,24 @@ Return ONLY valid JSON:
       const story = document.getElementById('storyInput').value.trim();
       const biz = document.getElementById('bizName').value.trim() || 'Hotel GS Home';
       const tagline = document.getElementById('tagline').value.trim() || 'Stay Smart... Feel the Difference...';
-      const features = document.getElementById('featuresInput').value.trim();
-      const b1 = document.getElementById('b1Input').value.trim() || 'Yaar... Hotel koi vi le lete hain? 🤔';
-      const b2 = document.getElementById('b2Input').value.trim() || `Oh Really? 😉 Fir chalo ${biz}... Sukoon bhi milta hai! ❤️`;
-      const b3 = document.getElementById('b3Input').value.trim() || 'Matlab? Sukoon bhi? 😳';
-      const b4 = document.getElementById('b4Input').value.trim() || `Haan ji! ${features} 😍`;
+      const b1 = document.getElementById('b1Input').value.trim();
+      const b2 = document.getElementById('b2Input').value.trim();
+      const b3 = document.getElementById('b3Input').value.trim();
+      const b4 = document.getElementById('b4Input').value.trim();
 
       const fullPrompt = `Create a vibrant 1:1 commercial comic-style advertising photograph based on this story: "${story}".
-Setting: Bright sunlit luxury hotel reception lobby with glowing wall sign "${biz}".
+Setting: Bright sunlit luxury hotel reception lobby with glowing wall sign "${biz}" + roof outline + yellow burst lines.
 Characters: Waist-up two expressive young Indian professionals in smart tailored blazers reacting to each other (man on left scratching head confused, woman on right smiling & pointing).
 Include 4 crisp comic speech bubbles with bold black ink outlines and exact readable text + emojis:
-1. Top-left white bubble: "${b1}" (highlight key word in red)
-2. Top-right white bubble: "${b2}" (highlight "${biz}" in red)
+1. Top-left white bubble: "${b1}" (words in *asterisks* bold red)
+2. Top-right white bubble: "${b2}" (words in *asterisks* bold red)
 3. Mid-left white bubble: "${b3}"
 4. Bottom-right bright yellow bubble: "${b4}"
-Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & white letters with a golden yellow ribbon reading "${tagline}" and yellow comic burst sparkles.`;
+Bottom center: 3D stacked wooden plank house-shaped logo sign with red roof & 4-pane window reading "${biz}" in glossy red & white 3D letters, curved notched golden yellow ribbon reading "${tagline}", and yellow comic burst spikes & stars on both sides.`;
 
       await navigator.clipboard?.writeText(fullPrompt);
       const warnBox = document.getElementById('warnBox');
-      warnBox.innerHTML = '✅ <b>Prompt कॉपी हो गया!</b> अब <a href="https://gemini.google.com/" target="_blank" style="color:#38bdf8; text-decoration:underline;">gemini.google.com</a> या <a href="https://www.meta.ai/" target="_blank" style="color:#38bdf8; text-decoration:underline;">meta.ai</a> में पेस्ट कर दें!';
+      warnBox.innerHTML = '✅ <b>Exact Prompt कॉपी हो गया!</b> अब <a href="https://gemini.google.com/" target="_blank" style="color:#38bdf8; text-decoration:underline;">gemini.google.com</a> या <a href="https://www.meta.ai/" target="_blank" style="color:#38bdf8; text-decoration:underline;">meta.ai</a> में पेस्ट कर दें!';
       warnBox.style.display = 'block';
     }
 
@@ -1231,7 +1553,9 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
         document.getElementById('b3Input').value,
         document.getElementById('b4Input').value
       ];
+      const rewriteFromStory = document.getElementById('useStoryToRewriteBubbles').checked;
       const showPlaque = document.getElementById('showWoodenPlaque').checked;
+      const showWallSign = document.getElementById('showWallSign').checked;
       const autoCutout = document.getElementById('autoCutout').checked;
       const blurBg = document.getElementById('blurBg').checked;
       const type = document.getElementById('contentType').value;
@@ -1239,22 +1563,17 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
       const ratio = document.getElementById('aspectRatio').value;
       const cssRatio = ratio.replace(':', ' / ');
 
-      if (!story && !customBubbles.some((b) => b.trim())) {
-        alert('कृपया पहले अपनी कहानी लिखें!');
-        return;
-      }
-
       const grid = document.getElementById('previewGrid');
       const captionBox = document.getElementById('captionBox');
 
       btn.disabled = true;
-      btn.textContent = '⏳ HD पोस्टर बन रहा है...';
+      btn.textContent = '⏳ सैंपल स्टाइल पोस्टर बन रहा है...';
       captionBox.textContent = '⏳ कैप्शन तैयार हो रहा है...';
-      grid.innerHTML = '<div class="preview-img">⏳ आपका HD पोस्टर तैयार हो रहा है (10-20 सेकंड)...</div>';
+      grid.innerHTML = '<div class="preview-img">⏳ सैंपल स्टाइल पोस्टर तैयार हो रहा है (10-20 सेकंड)...</div>';
 
       try {
         const hasChars = savedChars.length > 0;
-        const plan = await extractStoryPlan(story, biz, features, customBubbles, apiKey, type, hasChars);
+        const plan = await extractStoryPlan(story, biz, features, customBubbles, apiKey, hasChars, rewriteFromStory);
         captionBox.textContent = plan.caption;
 
         let bgSrc = savedBg;
@@ -1277,7 +1596,7 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
         if (type === 'canva') {
           finalSrc = await composeCanvaPoster(bgSrc, ratio, biz, features, tagline);
         } else {
-          finalSrc = await composeSampleComic(bgSrc, charCutouts, plan.bubbles, ratio, biz, tagline, showPlaque, blurBg, 1, 0);
+          finalSrc = await composeExactSample(bgSrc, charCutouts, plan.bubbles, ratio, biz, tagline, showPlaque, showWallSign, blurBg, 1, 0);
         }
 
         if (type === 'reel') {
@@ -1306,7 +1625,7 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
 
           const dl = document.createElement('a');
           dl.href = videoUrl;
-          dl.download = `${biz.replace(/\s+/g, '-')}-comic-reel.webm`;
+          dl.download = `${biz.replace(/\s+/g, '-')}-sample-reel.webm`;
           dl.textContent = '⬇️ Reel डाउनलोड करें (.webm)';
           dl.className = 'btn btn-secondary';
           dl.style.textAlign = 'center';
@@ -1316,19 +1635,19 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
           wrap.appendChild(dl);
           grid.appendChild(wrap);
         } else {
-          currentState = { bgSrc, charCutouts, bubbles: plan.bubbles, ratio, biz, tagline, showPlaque, blurBg };
+          currentState = { bgSrc, charCutouts, bubbles: plan.bubbles, ratio, biz, tagline, showPlaque, showWallSign, blurBg };
           grid.innerHTML = '';
 
           const wrap = document.createElement('div');
           wrap.style.display = 'flex';
           wrap.style.flexDirection = 'column';
           wrap.style.gap = '10px';
-          wrap.style.maxWidth = '540px';
+          wrap.style.maxWidth = '560px';
 
           const img = document.createElement('img');
           img.id = 'mainPreviewImg';
           img.src = finalSrc;
-          img.alt = 'Generated Comic Ad';
+          img.alt = 'Exact Sample Style Post';
           img.style.width = '100%';
           img.style.borderRadius = '12px';
           img.style.aspectRatio = cssRatio;
@@ -1339,7 +1658,7 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
           if (type !== 'canva') {
             const editor = document.createElement('div');
             editor.className = 'bubble-editor';
-            editor.innerHTML = `<small>✏️ चारों बबल यहाँ से तुरंत एडिट करें:</small>`;
+            editor.innerHTML = `<small>✏️ चारों बबल यहाँ से तुरंत एडिट करें (लाल शब्द के लिए *शब्द* लिखें):</small>`;
             for (let i = 0; i < 4; i++) {
               const inp = document.createElement('input');
               inp.type = 'text';
@@ -1372,7 +1691,7 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
           const dl = document.createElement('a');
           dl.id = 'mainDownloadBtn';
           dl.href = finalSrc;
-          dl.download = `${biz.replace(/\s+/g, '-')}-comic-ad.png`;
+          dl.download = `${biz.replace(/\s+/g, '-')}-sample-ad.png`;
           dl.textContent = '⬇️ HD पोस्टर डाउनलोड करें (.png)';
           dl.className = 'btn btn-secondary';
           dl.style.textAlign = 'center';
@@ -1385,7 +1704,7 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
         grid.innerHTML = `<div class="preview-img" style="border-color:#ef4444; color:#fca5a5;">❌ ${err.message}</div>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔥 HD पोस्टर जनरेट करें';
+        btn.textContent = '🔥 सैंपल स्टाइल पोस्टर जनरेट करें';
       }
     }
 
@@ -1405,3 +1724,6 @@ Bottom center: 3D wooden house-shaped logo sign reading "${biz}" in bold red & w
   </script>
 </body>
 </html>
+```
+
+अपडेट करके जनरेट कीजिए और बताइए—**वुडन प्लांक लोगो, लाल छत-खिड़की, पीले स्टार/किरणें और चारों बबल्स** अब बिल्कुल आपके सैंपल जैसे दिखे या नहीं! 😍🔥

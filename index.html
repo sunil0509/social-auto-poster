@@ -1,4 +1,26 @@
-बिल्कुल! ऊपर ढूँढने की ज़रूरत नहीं है—यहाँ पूरा कोड दोबारा दे रहा हूँ। इसके **ऊपर दाईं तरफ `Copy` बटन** पर क्लिक करके इसे कॉपी कर लीजिए:
+पकड़ा गया!! 😊 आपने जो लिखा है उसमें साफ दिख रहा है:
+`index.html — 32 minutes ago`
+यानी आपकी **नई फाइल अभी तक GitHub पर सेव ही नहीं हुई थी**, अभी भी 32 मिनट पहले वाली पुरानी फाइल ही डली है!
+
+अब **Notepad को छोड़िए**—हम सीधे GitHub पर 30 सेकंड में बदलते हैं (पेंसिल ढूँढने की भी ज़रूरत नहीं है!):
+
+---
+
+### बस ये 4 आसान कदम कीजिए:
+
+1. अपने Chrome में ऊपर एड्रेस बार में ठीक यह लिंक खोल लें *(यह आपको सीधे `index.html` बदलने वाले बॉक्स में ले जाएगा)*:
+   👉 **`https://github.com/sunil0509/social-auto-poster/edit/main/index.html`**
+2. जब कोड वाला बॉक्स खुल जाए, तो उसके अंदर एक बार क्लिक करें:
+   - कीबोर्ड से **`Ctrl + A`** दबाएँ *(सारा पुराना कोड चुन जाएगा)*
+   - फिर **`Delete`** या **`Backspace`** दबा दें *(पूरा बॉक्स खाली हो जाएगा)*।
+3. अब नीचे दिए नए कोड बॉक्स के ऊपर दाईं तरफ **`Copy`** बटन पर क्लिक करें → वापस GitHub के खाली बॉक्स में क्लिक करके **`Ctrl + V`** से पेस्ट कर दें।
+4. ऊपर दाईं तरफ हरे रंग के **`Commit changes...`** बटन पर क्लिक करें → फिर छोटे डिब्बे में दोबारा **`Commit changes`** दबा दें।
+
+**बस 30–40 सेकंड रुकें**, फिर अपनी वेबसाइट **`https://social-auto-poster.pages.dev/`** पर जाकर **`Ctrl + Shift + R`** दबाएँ — नया **Ad Studio (पीला बटन)** आ जाएगा!
+
+---
+
+### यहाँ से नया कोड Copy करें:
 
 ```html
 <!DOCTYPE html>
@@ -6,7 +28,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Social Auto Poster — AI Daily Content & Multi-Account Publisher</title>
+  <title>Social Auto Poster — Hotel Ad Studio</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -17,13 +39,11 @@
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --success: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; padding: 16px; }
-    .container { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+    .container { max-width: 1140px; margin: 0 auto; display: grid; gap: 16px; }
     header {
       background: linear-gradient(135deg, #1e293b, #0f172a);
       border: 1px solid var(--border);
@@ -38,15 +58,15 @@
     header h1 { font-size: 1.35rem; font-weight: 700; }
     header p { color: var(--muted); font-size: 0.9rem; }
     .badge {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(250, 204, 21, 0.16);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.4);
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
     @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
@@ -55,10 +75,10 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
     .card h2 { font-size: 1.05rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 5px; }
     input, textarea, select {
       width: 100%;
       background: var(--bg);
@@ -66,19 +86,19 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
-    textarea { min-height: 78px; resize: vertical; }
+    textarea { min-height: 68px; resize: vertical; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
     .btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, #facc15, #f59e0b);
       color: #0f172a;
       border: none;
       border-radius: 10px;
-      padding: 12px 16px;
-      font-weight: 700;
-      font-size: 0.95rem;
+      padding: 13px 16px;
+      font-weight: 800;
+      font-size: 0.98rem;
       cursor: pointer;
       transition: opacity 0.2s;
     }
@@ -93,7 +113,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
       cursor: pointer;
       margin-top: 6px;
@@ -101,7 +121,7 @@
     .check-inline input { width: auto; }
     .schedule-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 8px;
     }
     .day-box {
@@ -125,8 +145,8 @@
     .account-item small { color: var(--muted); display: block; font-size: 0.75rem; }
     .preview-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
     }
     .preview-img {
       background: linear-gradient(135deg, #1e293b, #334155);
@@ -138,8 +158,8 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 14px;
-      font-size: 0.86rem;
+      padding: 16px;
+      font-size: 0.88rem;
       color: var(--muted);
     }
     .caption-box {
@@ -150,7 +170,7 @@
       font-size: 0.9rem;
       white-space: pre-wrap;
     }
-    .hint { font-size: 0.78rem; color: var(--muted); }
+    .hint { font-size: 0.77rem; color: var(--muted); }
     .status { font-size: 0.85rem; color: var(--success); display: none; }
     .warn-box {
       background: rgba(245, 158, 11, 0.12);
@@ -167,91 +187,85 @@
   <div class="container">
     <header>
       <div>
-        <h1>Social Auto Poster</h1>
-        <p>रोज़ाना नई AI प्रमोशन पोस्ट, Canva पोस्टर और Reels जनरेटर</p>
+        <h1>Social Auto Poster — Ad Studio</h1>
+        <p>सैंपल जैसा प्रोफेशनल कपल एड, रूम सर्कल, फीचर बैज और ऑटो कैप्शन जनरेटर</p>
       </div>
-      <span class="badge">Step 1 & 2: AI Photo + Promo Studio</span>
+      <span class="badge">✨ Agency Ad Mode Ready</span>
     </header>
 
     <div class="grid">
-      <!-- Left: Daily Input -->
       <section class="card">
-        <h2>1. आज की पोस्ट की डिटेल्स भरें</h2>
+        <h2>1. विज्ञापन (Ad Poster) की डिटेल्स भरें</h2>
 
         <div class="row">
           <div>
-            <label for="bizName">बिज़नेस / पेज का नाम</label>
-            <input id="bizName" type="text" value="HOTEL GS HOME" onchange="saveFields()" />
+            <label for="bizName">होटल / बिज़नेस का नाम</label>
+            <input id="bizName" type="text" value="Hotel GS Home" onchange="saveFields()" />
           </div>
           <div>
-            <label for="ctaText">बुकिंग नंबर / CTA (पोस्टर व रील पर दिखेगा)</label>
-            <input id="ctaText" type="text" value="BOOK NOW • 24x7 CHECK-IN" onchange="saveFields()" />
+            <label for="tagline">नीचे की टैगलाइन</label>
+            <input id="tagline" type="text" value="Stay Smart... Feel the Difference..." onchange="saveFields()" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="featuresInput">4 मुख्य खासियतें (कॉमा लगाकर लिखें)</label>
+            <input id="featuresInput" type="text" value="Clean Rooms, 100% Safety, Top Comfort, Complete Privacy" onchange="saveFields()" />
+          </div>
+          <div>
+            <label for="stickerText">दाएँ कोने का पीला स्टिकर टेक्स्ट</label>
+            <input id="stickerText" type="text" value="Perfect Stay for Couples, Families & Business Guests" onchange="saveFields()" />
           </div>
         </div>
 
         <div>
-          <label for="topic">आज का टॉपिक / ऑफर / संदेश</label>
-          <textarea id="topic" placeholder="जैसे: आज का स्पेशल रूम ऑफर, साफ़-सुथरे कमरे, फ्री Wi-Fi और 100% सेफ्टी के साथ 24x7 चेक-इन।" onchange="saveFields()">साफ़-सुथरे AC कमरे, फ्री Wi-Fi, 100% सेफ्टी और 24x7 आसान चेक-इन सुविधा।</textarea>
+          <label for="topic">आज का ऑफर / विषय (डायलॉग और कैप्शन इसी पर बनेंगे)</label>
+          <textarea id="topic" placeholder="जैसे: Weekend Special Stay, Couple Friendly, Free Wi-Fi, 24x7 Check-in" onchange="saveFields()">Weekend Special Stay, Couple Friendly Rooms, Free Wi-Fi & 24x7 Check-in</textarea>
         </div>
 
         <div class="row">
           <div>
-            <label for="contentType">कंटेंट टाइप</label>
+            <label for="contentType">पोस्ट का डिज़ाइन टाइप</label>
             <select id="contentType" onchange="syncAspectRatio()">
-              <option value="gemini">AI Promotional Photos (2–5 फोटो)</option>
-              <option value="canva">Canva Branded Poster</option>
+              <option value="agency" selected>Agency Couple Ad (बिल्कुल सैंपल जैसा)</option>
+              <option value="canva">Canva Branded Poster (गोल्डन फ्रेम)</option>
               <option value="reel">AI Reel / Video (.webm)</option>
             </select>
           </div>
           <div>
-            <label for="promoStyle">डिज़ाइन स्टाइल (Photo Mode)</label>
-            <select id="promoStyle">
-              <option value="promo" selected>Clean Promo Banner (सबसे प्रोफेशनल)</option>
-              <option value="bubbles">Comic / Dialogue Bubbles (करैक्टर + बबल)</option>
-              <option value="minimal">Minimal Logo Only (सिर्फ साफ़ फोटो)</option>
+            <label for="imgCount">कितनी नई पोस्ट बनें?</label>
+            <select id="imgCount">
+              <option value="1">1 पोस्ट</option>
+              <option value="2">2 पोस्ट</option>
+              <option value="3" selected>3 पोस्ट (अलग-अलग डायलॉग व कपल)</option>
+              <option value="4">4 पोस्ट</option>
             </select>
           </div>
         </div>
 
         <div class="row">
           <div>
-            <label for="imgCount">कितनी फोटो / रील स्लाइड्स बनें?</label>
-            <select id="imgCount">
-              <option value="2">2 फोटो</option>
-              <option value="3" selected>3 फोटो</option>
-              <option value="4">4 फोटो</option>
-              <option value="5">5 फोटो</option>
-            </select>
-          </div>
-          <div>
-            <label for="aspectRatio">सोशल मीडिया साइज़ (FB + IG फिट)</label>
+            <label for="aspectRatio">सोशल मीडिया साइज़</label>
             <select id="aspectRatio">
-              <option value="1:1">1:1 Square (1080×1080) — Post/Poster</option>
-              <option value="4:5">4:5 Portrait (1080×1350) — IG Feed Best</option>
+              <option value="1:1" selected>1:1 Square (1080×1080) — FB & IG Best</option>
+              <option value="4:5">4:5 Portrait (1080×1350) — IG Feed</option>
               <option value="9:16">9:16 Vertical (1080×1920) — Reels</option>
             </select>
           </div>
-        </div>
-
-        <div class="row">
           <div>
-            <label for="aiModel">AI इमेज मॉडल (Cloudflare Workers AI)</label>
+            <label for="aiModel">AI फोटो मॉडल</label>
             <select id="aiModel">
-              <option value="@cf/leonardo/lucid-origin" selected>Leonardo Lucid Origin (प्रमोशन व रियलिस्टिक बेस्ट)</option>
-              <option value="@cf/black-forest-labs/flux-1-schnell">FLUX.1 Schnell (तेज़ व नैचुरल फोटो)</option>
-              <option value="@cf/bytedance/stable-diffusion-xl-lightning">SDXL Lightning (तेज़ कमर्शियल डिज़ाइन)</option>
-              <option value="@cf/stabilityai/stable-diffusion-xl-base-1.0">SDXL Base 1.0 (क्लासिक हाई क्वालिटी)</option>
+              <option value="@cf/black-forest-labs/flux-1-schnell" selected>FLUX.1 Schnell (इंसान/कपल के चेहरे सबसे असली)</option>
+              <option value="@cf/leonardo/lucid-origin">Leonardo Lucid Origin (होटल व ग्राफिक्स बेस्ट)</option>
+              <option value="@cf/bytedance/stable-diffusion-xl-lightning">SDXL Lightning (तेज़)</option>
             </select>
           </div>
-          <div>
-            <label for="geminiKey">Gemini API Key (वैकल्पिक — स्मार्ट कैप्शन के लिए)</label>
-            <input id="geminiKey" type="password" placeholder="AIza... (बिना इसके भी फोटो बनेंगी)" onchange="localStorage.setItem('sap_gemini_key', this.value.trim())" />
-          </div>
         </div>
 
         <div class="row">
           <div>
-            <label for="logoUpload">आपका लोगो (हर पोस्ट के कोने में)</label>
+            <label for="logoUpload">आपका लोगो (नीचे बीच में बड़ा दिखेगा)</label>
             <div id="logoSavedBadge" style="display:none; font-size:0.85rem; color:#22c55e; padding:6px 0;">
               ✅ लोगो सेव है
               <button type="button" onclick="showLogoInput()" style="background:none; border:none; color:#38bdf8; cursor:pointer; text-decoration:underline; margin-left:8px;">बदलें</button>
@@ -260,72 +274,73 @@
             <input id="logoUpload" type="file" accept="image/*" onchange="saveLogo(this)" />
             <label class="check-inline">
               <input id="logoTransparent" type="checkbox" checked />
-              लोगो का बैकग्राउंड ऑटो-हटाएँ (Transparent)
+              लोगो का सफेद/काला बैकग्राउंड हटाएँ
             </label>
           </div>
 
           <div>
-            <label for="bgUpload">अपनी रूम / बैकग्राउंड फोटो चुनें (वैकल्पिक, 1–5)</label>
-            <input id="bgUpload" type="file" accept="image/*" multiple />
-            <p class="hint" style="margin-top:4px;">फोटो न चुनने पर Cloudflare AI से नई फोटो बनेंगी।</p>
+            <label for="roomUpload">आपके होटल के कमरे की असली फोटो (1–4)</label>
+            <input id="roomUpload" type="file" accept="image/*" multiple />
+            <p class="hint" style="margin-top:4px;">नीचे बाएँ पीले गोल सर्कल में दिखेगी (खाली छोड़ने पर AI रूम बनाएगा)</p>
           </div>
         </div>
 
-        <div>
-          <label for="charUpload">कपल / करैक्टर फोटो (वैकल्पिक — सामने लगाने के लिए)</label>
-          <input id="charUpload" type="file" accept="image/*" />
-          <label class="check-inline">
-            <input id="charTransparent" type="checkbox" checked />
-            करैक्टर का सॉलिड/ग्रीन बैकग्राउंड हटाएँ
-          </label>
+        <div class="row">
+          <div>
+            <label for="coupleUpload">अपनी कपल/मॉडल फोटो (वैकल्पिक)</label>
+            <input id="coupleUpload" type="file" accept="image/*" multiple />
+            <p class="hint" style="margin-top:4px;">खाली छोड़ने पर AI हर बार नया इंडियन कपल बनाएगा!</p>
+          </div>
+          <div>
+            <label for="geminiKey">Gemini API Key (वैकल्पिक — हर दिन नए डायलॉग के लिए)</label>
+            <input id="geminiKey" type="password" placeholder="AIza... (बिना इसके भी बढ़िया डायलॉग आएंगे)" onchange="localStorage.setItem('sap_gemini_key', this.value.trim())" />
+          </div>
         </div>
 
-        <button id="genBtn" class="btn" onclick="generatePreview()">✨ आज की पोस्ट / फोटो / रील जनरेट करें</button>
+        <button id="genBtn" class="btn" onclick="generatePreview()">✨ सैंपल जैसी प्रमोशन पोस्ट जनरेट करें</button>
         <div id="warnBox" class="warn-box"></div>
       </section>
 
-      <!-- Right: Weekly Mix & Accounts -->
       <section class="card">
         <h2>2. वीकली कंटेंट मिक्स (सेव रहता है)</h2>
         <div class="schedule-grid" id="scheduleGrid">
-          <div class="day-box" data-day="mon"><strong>सोमवार</strong><select onchange="saveSchedule()"><option>Gemini (3 फोटो)</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
-          <div class="day-box" data-day="tue"><strong>मंगलवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>Gemini (3 फोटो)</option><option>AI Reel</option></select></div>
-          <div class="day-box" data-day="wed"><strong>बुधवार</strong><select onchange="saveSchedule()"><option>Gemini (3 फोटो)</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
-          <div class="day-box" data-day="thu"><strong>गुरुवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Gemini (3 फोटो)</option><option>Canva पोस्टर</option></select></div>
-          <div class="day-box" data-day="fri"><strong>शुक्रवार</strong><select onchange="saveSchedule()"><option>Gemini (4 फोटो)</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
-          <div class="day-box" data-day="sat"><strong>शनिवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>AI Reel</option><option>Gemini (3 फोटो)</option></select></div>
-          <div class="day-box" data-day="sun"><strong>रविवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Gemini (5 फोटो)</option><option>Canva पोस्टर</option></select></div>
+          <div class="day-box" data-day="mon"><strong>सोमवार</strong><select onchange="saveSchedule()"><option>Agency Couple Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="tue"><strong>मंगलवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>Agency Couple Ad</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="wed"><strong>बुधवार</strong><select onchange="saveSchedule()"><option>Agency Couple Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="thu"><strong>गुरुवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Agency Couple Ad</option><option>Canva पोस्टर</option></select></div>
+          <div class="day-box" data-day="fri"><strong>शुक्रवार</strong><select onchange="saveSchedule()"><option>Agency Couple Ad</option><option>Canva पोस्टर</option><option>AI Reel</option></select></div>
+          <div class="day-box" data-day="sat"><strong>शनिवार</strong><select onchange="saveSchedule()"><option>Canva पोस्टर</option><option>AI Reel</option><option>Agency Couple Ad</option></select></div>
+          <div class="day-box" data-day="sun"><strong>रविवार</strong><select onchange="saveSchedule()"><option>AI Reel</option><option>Agency Couple Ad</option><option>Canva पोस्टर</option></select></div>
         </div>
 
         <h2 style="margin-top:6px;">3. जुड़े हुए Facebook & Instagram अकाउंट्स</h2>
         <div class="account-item">
           <div>
             <span>Facebook Page — Hotel GS Home</span>
-            <small>Step 3 में Meta Graph API से कनेक्ट होगा</small>
+            <small>डिज़ाइन फाइनल होते ही Meta API से जोड़ेंगे</small>
           </div>
           <input type="checkbox" checked style="width:auto;" />
         </div>
         <div class="account-item">
           <div>
             <span>Instagram Business — @hotelgshome</span>
-            <small>Step 3 में Meta Graph API से कनेक्ट होगा</small>
+            <small>डिज़ाइन फाइनल होते ही Meta API से जोड़ेंगे</small>
           </div>
           <input type="checkbox" checked style="width:auto;" />
         </div>
       </section>
     </div>
 
-    <!-- Bottom: Live Preview -->
     <section class="card">
       <h2>4. लाइव प्रीव्यू और डाउनलोड</h2>
       <div id="previewGrid" class="preview-grid">
-        <div class="preview-img">यहाँ आपकी जनरेट हुई प्रमोशन फोटो, Canva पोस्टर या रील वीडियो दिखेगा।</div>
+        <div class="preview-img">यहाँ आपकी सैंपल जैसी प्रमोशन पोस्ट बन कर दिखेगी। ऊपर पीला बटन दबाएँ!</div>
       </div>
       <div id="captionBox" class="caption-box">कैप्शन और हैशटैग यहाँ दिखेंगे...</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
         <button class="btn btn-secondary" onclick="copyCaption()">📋 कैप्शन कॉपी करें</button>
         <button class="btn" onclick="publishMock()">🚀 सभी चुने हुए अकाउंट्स पर पोस्ट करें</button>
-        <span id="pubStatus" class="status">✅ अभी फोटो/पोस्टर की क्वालिटी टेस्ट करें — पसंद आने पर Step 3 में Meta API जोड़ेंगे!</span>
+        <span id="pubStatus" class="status">✅ पोस्ट तैयार है! डिज़ाइन पसंद आए तो बताइए, फिर हम ऑटो-पोस्टिंग चालू करेंगे।</span>
       </div>
     </section>
   </div>
@@ -333,18 +348,26 @@
   <script>
     let savedLogoDataUrl = localStorage.getItem('sap_logo') || '';
 
+    const DEFAULT_DIALOGUES = [
+      ["Yaar... Weekend pe kahaan chalte hain? 🤔", "Simple hai! {BIZ}... Wahi toh best hai! 😍"],
+      ["Clean aur safe hotel kahaan milega? 🏨", "Tension chhodo! {BIZ}... 100% Best Hai! ❤️"],
+      ["Aaj stay ke liye kaunsa hotel book karein? ✨", "Bas ek hi naam — {BIZ}... Top Comfort! 😍"],
+      ["Budget mein luxury room chahiye yaar! 💼", "Seedha chalo {BIZ}... Smart Stay, Best Rate! 👌"]
+    ];
+
     (function init() {
-      const savedKey = localStorage.getItem('sap_gemini_key');
-      if (savedKey) document.getElementById('geminiKey').value = savedKey;
-
-      const savedBiz = localStorage.getItem('sap_biz');
-      if (savedBiz) document.getElementById('bizName').value = savedBiz;
-
-      const savedCta = localStorage.getItem('sap_cta');
-      if (savedCta) document.getElementById('ctaText').value = savedCta;
-
-      const savedTopic = localStorage.getItem('sap_topic');
-      if (savedTopic) document.getElementById('topic').value = savedTopic;
+      const map = {
+        geminiKey: 'sap_gemini_key',
+        bizName: 'sap_biz',
+        tagline: 'sap_tagline',
+        featuresInput: 'sap_features',
+        stickerText: 'sap_sticker',
+        topic: 'sap_topic'
+      };
+      Object.entries(map).forEach(([id, key]) => {
+        const val = localStorage.getItem(key);
+        if (val) document.getElementById(id).value = val;
+      });
 
       try {
         const sched = JSON.parse(localStorage.getItem('sap_schedule') || '{}');
@@ -362,7 +385,9 @@
 
     function saveFields() {
       localStorage.setItem('sap_biz', document.getElementById('bizName').value);
-      localStorage.setItem('sap_cta', document.getElementById('ctaText').value);
+      localStorage.setItem('sap_tagline', document.getElementById('tagline').value);
+      localStorage.setItem('sap_features', document.getElementById('featuresInput').value);
+      localStorage.setItem('sap_sticker', document.getElementById('stickerText').value);
       localStorage.setItem('sap_topic', document.getElementById('topic').value);
     }
 
@@ -392,16 +417,14 @@
       const reader = new FileReader();
       reader.onload = async () => {
         const img = await loadImg(reader.result);
-        const maxSide = 512;
+        const maxSide = 600;
         const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
         const c = document.createElement('canvas');
         c.width = Math.round(img.width * ratio);
         c.height = Math.round(img.height * ratio);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         savedLogoDataUrl = c.toDataURL('image/png');
-        try {
-          localStorage.setItem('sap_logo', savedLogoDataUrl);
-        } catch {}
+        try { localStorage.setItem('sap_logo', savedLogoDataUrl); } catch {}
         document.getElementById('logoUpload').style.display = 'none';
         document.getElementById('logoSavedBadge').style.display = 'block';
       };
@@ -453,7 +476,7 @@
       return off;
     }
 
-    function wrapTextLines(ctx, text, maxWidth, maxLines = 3) {
+    function wrapTextLines(ctx, text, maxWidth, maxLines = 4) {
       const words = (text || '').trim().split(/\s+/);
       const lines = [];
       let line = '';
@@ -477,25 +500,44 @@
       ctx.closePath();
     }
 
-    function drawSpeechBubble(ctx, text, x, y, maxW, fill = '#ffffff', tailDir = 'down-right') {
+    function drawHeart(ctx, cx, cy, size, filled = false) {
       ctx.save();
-      ctx.font = 'bold 28px system-ui, sans-serif';
-      const lines = wrapTextLines(ctx, text, maxW - 56, 4);
-      const lineH = 34;
+      ctx.translate(cx, cy);
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.35);
+      ctx.bezierCurveTo(-size * 0.55, -size * 0.15, -size * 0.9, size * 0.45, 0, size * 0.95);
+      ctx.bezierCurveTo(size * 0.9, size * 0.45, size * 0.55, -size * 0.15, 0, size * 0.35);
+      ctx.closePath();
+      if (filled) {
+        ctx.fillStyle = '#dc2626';
+        ctx.fill();
+      } else {
+        ctx.lineWidth = 4.5;
+        ctx.strokeStyle = '#dc2626';
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawAgencyBubble(ctx, text, x, y, maxW, tailDir = 'down-right', highlightPhrase = '') {
+      ctx.save();
+      ctx.font = 'italic 800 31px system-ui, sans-serif';
+      const lines = wrapTextLines(ctx, text, maxW - 64, 4);
+      const lineH = 38;
       const padY = 26;
       const boxW = maxW;
-      const boxH = Math.max(1, lines.length) * lineH + padY * 2;
+      const boxH = Math.max(2, lines.length) * lineH + padY * 2;
       const cx = x + boxW / 2;
       const cy = y + boxH / 2;
       const rx = boxW / 2;
       const ry = boxH / 2;
 
-      ctx.shadowColor = 'rgba(0,0,0,0.35)';
-      ctx.shadowBlur = 12;
+      ctx.shadowColor = 'rgba(0,0,0,0.4)';
+      ctx.shadowBlur = 14;
 
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fillStyle = fill;
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.shadowBlur = 0;
       ctx.lineWidth = 5;
@@ -503,13 +545,13 @@
       ctx.stroke();
 
       const tailX = tailDir === 'down-right' ? cx + rx * 0.25 : cx - rx * 0.25;
-      const tipX = tailDir === 'down-right' ? cx + rx * 0.42 : cx - rx * 0.42;
+      const tipX = tailDir === 'down-right' ? cx + rx * 0.48 : cx - rx * 0.48;
       ctx.beginPath();
-      ctx.moveTo(tailX - 16, cy + ry - 6);
-      ctx.quadraticCurveTo(tipX, cy + ry + 30, tipX, cy + ry + 32);
-      ctx.quadraticCurveTo(tailX + 18, cy + ry + 8, tailX + 18, cy + ry - 6);
+      ctx.moveTo(tailX - 18, cy + ry - 7);
+      ctx.quadraticCurveTo(tipX, cy + ry + 34, tipX, cy + ry + 36);
+      ctx.quadraticCurveTo(tailX + 20, cy + ry + 10, tailX + 20, cy + ry - 7);
       ctx.closePath();
-      ctx.fillStyle = fill;
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.lineWidth = 5;
       ctx.strokeStyle = '#111827';
@@ -517,30 +559,185 @@
 
       ctx.beginPath();
       ctx.ellipse(cx, cy, rx - 3, ry - 3, 0, 0, Math.PI * 2);
-      ctx.fillStyle = fill;
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
 
-      ctx.fillStyle = '#111827';
       ctx.textAlign = 'center';
+      const hlLower = highlightPhrase.trim().toLowerCase();
       lines.forEach((ln, idx) => {
-        ctx.fillText(ln, cx, y + padY + 26 + idx * lineH);
+        const ty = y + padY + 30 + idx * lineH;
+        const lnLower = ln.toLowerCase();
+        if (hlLower && lnLower.includes(hlLower)) {
+          ctx.fillStyle = '#dc2626';
+          ctx.fillText(ln, cx, ty);
+          const tw = ctx.measureText(ln).width;
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(cx - tw / 2, ty + 5);
+          ctx.lineTo(cx + tw / 2, ty + 5);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#111827';
+          ctx.fillText(ln, cx, ty);
+        }
       });
+
       ctx.restore();
     }
 
-    function drawLogo(ctx, logoImg, dims, transparent) {
-      if (!logoImg) return;
-      const source = transparent ? makeTransparentCanvas(logoImg) : logoImg;
-      const lgW = dims.w * 0.19;
-      const lgH = (logoImg.height / logoImg.width) * lgW;
+    function drawFeaturePills(ctx, features, startX, bottomY) {
+      const list = features.slice(0, 4);
+      const pillH = 42;
+      const gap = 12;
+      const totalH = list.length * pillH + (list.length - 1) * gap;
+      let y = bottomY - totalH;
+
+      list.forEach((feat) => {
+        ctx.save();
+        ctx.font = 'bold 25px system-ui, sans-serif';
+        const txt = feat.trim();
+        const txtW = ctx.measureText(txt).width;
+        const pillW = Math.min(410, Math.max(230, txtW + 82));
+
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 8;
+        roundRect(ctx, startX + 18, y, pillW, pillH, 21);
+        ctx.fillStyle = '#fde047';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        const r = 21;
+        const ccx = startX + 22;
+        const ccy = y + pillH / 2;
+        ctx.beginPath();
+        ctx.arc(ccx, ccy, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#dc2626';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(ccx - 9, ccy + 1);
+        ctx.lineTo(ccx - 2, ccy + 8);
+        ctx.lineTo(ccx + 10, ccy - 7);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        ctx.fillStyle = '#111827';
+        ctx.textAlign = 'left';
+        ctx.fillText(txt, startX + 54, y + 30, pillW - 46);
+        ctx.restore();
+        y += pillH + gap;
+      });
+    }
+
+    function drawRoomCircle(ctx, roomImg, cx, cy, radius) {
+      if (!roomImg) return;
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.45)';
-      ctx.shadowBlur = 10;
-      ctx.drawImage(source, dims.w - lgW - 28, dims.h - lgH - 28, lgW, lgH);
+      ctx.shadowColor = 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = 16;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#1e293b';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius - 6, 0, Math.PI * 2);
+      ctx.clip();
+      const s = Math.max((radius * 2) / roomImg.width, (radius * 2) / roomImg.height);
+      const rw = roomImg.width * s;
+      const rh = roomImg.height * s;
+      ctx.drawImage(roomImg, cx - rw / 2, cy - rh / 2, rw, rh);
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius - 3, 0, Math.PI * 2);
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#facc15';
+      ctx.stroke();
       ctx.restore();
     }
 
-    async function composePostImage(bgSrc, charImg, logoImg, ratio, bubbles, mode, promoStyle, biz, topic, ctaText) {
+    function drawStarburstSticker(ctx, text, cx, cy, radius) {
+      ctx.save();
+      const points = 24;
+      const outerR = radius;
+      const innerR = radius * 0.89;
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 12;
+
+      ctx.beginPath();
+      for (let i = 0; i < points * 2; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const angle = (i * Math.PI) / points;
+        const px = cx + Math.cos(angle) * r;
+        const py = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#fde047';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#eab308';
+      ctx.stroke();
+
+      ctx.fillStyle = '#111827';
+      ctx.font = 'italic 800 22px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      const lines = wrapTextLines(ctx, text, radius * 1.48, 4);
+      const lineH = 26;
+      const startY = cy - (lines.length * lineH) / 2 + 8;
+      lines.forEach((ln, i) => ctx.fillText(ln, cx, startY + i * lineH));
+
+      drawHeart(ctx, cx, cy + (lines.length * lineH) / 2 - 2, 22, true);
+      ctx.restore();
+    }
+
+    function drawDefaultBrandBadge(ctx, biz, cx, bottomY) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 14;
+
+      ctx.beginPath();
+      ctx.moveTo(cx - 195, bottomY - 95);
+      ctx.lineTo(cx, bottomY - 175);
+      ctx.lineTo(cx + 195, bottomY - 95);
+      ctx.lineTo(cx + 195, bottomY - 10);
+      ctx.lineTo(cx - 195, bottomY - 10);
+      ctx.closePath();
+      ctx.fillStyle = '#b91c1c';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#facc15';
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde047';
+      ctx.textAlign = 'center';
+      const parts = biz.trim().split(' ');
+      if (parts.length > 1) {
+        ctx.font = 'bold 34px Georgia, serif';
+        ctx.fillText(parts[0], cx, bottomY - 92);
+        ctx.font = 'bold 54px Georgia, serif';
+        ctx.fillText(parts.slice(1).join(' '), cx, bottomY - 34);
+      } else {
+        ctx.font = 'bold 48px Georgia, serif';
+        ctx.fillText(biz, cx, bottomY - 52);
+      }
+      ctx.restore();
+    }
+
+    async function composeAgencyAd(bgSrc, roomImg, logoImg, ratio, bubbles, biz, features, tagline, stickerText) {
       const dims = ratio === '9:16' ? { w: 1080, h: 1920 } : (ratio === '4:5' ? { w: 1080, h: 1350 } : { w: 1080, h: 1080 });
       const canvas = document.createElement('canvas');
       canvas.width = dims.w;
@@ -553,214 +750,152 @@
       const scale = Math.max(dims.w / bg.width, dims.h / bg.height);
       const bw = bg.width * scale;
       const bh = bg.height * scale;
-      ctx.drawImage(bg, (dims.w - bw) / 2, (dims.h - bh) / 2, bw, bh);
+      ctx.drawImage(bg, (dims.w - bw) / 2, (dims.h - bh) * 0.45, bw, bh);
 
-      const useCharTransparent = document.getElementById('charTransparent').checked;
+      ctx.save();
+      const waveGrad = ctx.createLinearGradient(0, dims.h - 270, 0, dims.h);
+      waveGrad.addColorStop(0, 'rgba(153, 27, 27, 0.92)');
+      waveGrad.addColorStop(1, 'rgba(69, 10, 10, 0.98)');
+      ctx.beginPath();
+      ctx.moveTo(0, dims.h - 175);
+      ctx.quadraticCurveTo(dims.w * 0.5, dims.h - 295, dims.w, dims.h - 175);
+      ctx.lineTo(dims.w, dims.h);
+      ctx.lineTo(0, dims.h);
+      ctx.closePath();
+      ctx.fillStyle = waveGrad;
+      ctx.fill();
+      ctx.restore();
+
+      if (bubbles[0]) drawAgencyBubble(ctx, bubbles[0], 22, 24, dims.w * 0.415, 'down-right', '');
+      drawHeart(ctx, dims.w * 0.505, 42, 34, false);
+      drawHeart(ctx, dims.w * 0.49, 128, 24, false);
+      if (bubbles[1]) drawAgencyBubble(ctx, bubbles[1], dims.w - dims.w * 0.425 - 22, 24, dims.w * 0.425, 'down-left', biz);
+
+      const circleR = 124;
+      const circleCY = dims.h - 144;
+      drawFeaturePills(ctx, features, 24, circleCY - circleR - 22);
+      drawRoomCircle(ctx, roomImg, 146, circleCY, circleR);
+
       const useLogoTransparent = document.getElementById('logoTransparent').checked;
-
-      if (mode === 'canva') {
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 14;
-        ctx.strokeRect(22, 22, dims.w - 44, dims.h - 44);
-
-        const topGrad = ctx.createLinearGradient(0, 0, 0, 260);
-        topGrad.addColorStop(0, 'rgba(15,23,42,0.85)');
-        topGrad.addColorStop(1, 'rgba(15,23,42,0)');
-        ctx.fillStyle = topGrad;
-        ctx.fillRect(0, 0, dims.w, 260);
-
-        ctx.font = 'bold 34px system-ui, sans-serif';
-        const bizText = biz.toUpperCase();
-        const pillW = Math.min(dims.w - 96, Math.max(300, ctx.measureText(bizText).width + 64));
-        roundRect(ctx, 48, 48, pillW, 74, 14);
-        ctx.fillStyle = 'rgba(15,23,42,0.92)';
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = '#facc15';
-        ctx.stroke();
-
-        ctx.fillStyle = '#facc15';
-        ctx.fillText(bizText, 78, 97);
-
-        const grad = ctx.createLinearGradient(0, dims.h * 0.48, 0, dims.h);
-        grad.addColorStop(0, 'rgba(15,23,42,0)');
-        grad.addColorStop(0.5, 'rgba(15,23,42,0.72)');
-        grad.addColorStop(1, 'rgba(15,23,42,0.96)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, dims.h * 0.48, dims.w, dims.h * 0.52);
-
-        if (charImg) {
-          const chSource = useCharTransparent ? makeTransparentCanvas(charImg) : charImg;
-          const chW = dims.w * 0.55;
-          const chH = (charImg.height / charImg.width) * chW;
-          ctx.drawImage(chSource, dims.w - chW - 40, dims.h - chH * 0.72, chW, chH);
-        }
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 38px system-ui, sans-serif';
-        const maxTextW = dims.w - (logoImg ? 300 : 110);
-        const lines = wrapTextLines(ctx, topic, maxTextW, 3);
-        const lineH = 48;
-        const startY = dims.h - 140 - (lines.length - 1) * lineH;
-        lines.forEach((ln, i) => ctx.fillText(ln, 52, startY + i * lineH));
-
-        ctx.font = 'bold 26px system-ui, sans-serif';
-        const ctaLabel = (ctaText || 'BOOK NOW • 24x7').toUpperCase();
-        const ctaW = Math.min(maxTextW, Math.max(260, ctx.measureText(ctaLabel).width + 56));
-        roundRect(ctx, 52, dims.h - 106, ctaW, 56, 12);
-        ctx.fillStyle = '#facc15';
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(ctaLabel, 80, dims.h - 69);
+      if (logoImg) {
+        const lSource = useLogoTransparent ? makeTransparentCanvas(logoImg) : logoImg;
+        const maxLW = 390;
+        const maxLH = 175;
+        const lScale = Math.min(maxLW / logoImg.width, maxLH / logoImg.height);
+        const lw = logoImg.width * lScale;
+        const lh = logoImg.height * lScale;
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.5)';
+        ctx.shadowBlur = 12;
+        ctx.drawImage(lSource, dims.w / 2 - lw / 2, dims.h - 86 - lh, lw, lh);
+        ctx.restore();
       } else {
-        if (charImg) {
-          const chSource = useCharTransparent ? makeTransparentCanvas(charImg) : charImg;
-          const chW = dims.w * 0.76;
-          const chH = (charImg.height / charImg.width) * chW;
-          ctx.drawImage(chSource, (dims.w - chW) / 2, dims.h - chH * 0.68, chW, chH);
-        }
-
-        if (promoStyle === 'bubbles') {
-          if (bubbles[0]) drawSpeechBubble(ctx, bubbles[0], 32, 32, dims.w * 0.43, '#ffffff', 'down-right');
-          if (bubbles[1]) drawSpeechBubble(ctx, bubbles[1], dims.w * 0.54, 32, dims.w * 0.43, '#fef08a', 'down-left');
-        } else if (promoStyle === 'promo') {
-          ctx.font = 'bold 30px system-ui, sans-serif';
-          const badgeText = biz.toUpperCase();
-          const bwPill = Math.min(dims.w - 80, ctx.measureText(badgeText).width + 54);
-          roundRect(ctx, 36, 36, bwPill, 60, 30);
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-          ctx.fill();
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
-          ctx.stroke();
-          ctx.fillStyle = '#f8fafc';
-          ctx.fillText(badgeText, 62, 76);
-
-          const grad = ctx.createLinearGradient(0, dims.h * 0.58, 0, dims.h);
-          grad.addColorStop(0, 'rgba(15,23,42,0)');
-          grad.addColorStop(1, 'rgba(15,23,42,0.92)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, dims.h * 0.58, dims.w, dims.h * 0.42);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 34px system-ui, sans-serif';
-          const maxW = dims.w - (logoImg ? 290 : 84);
-          const lines = wrapTextLines(ctx, topic, maxW, 2);
-          const baseLineY = dims.h - 118 - (lines.length - 1) * 44;
-          lines.forEach((ln, i) => ctx.fillText(ln, 40, baseLineY + i * 44));
-
-          ctx.font = 'bold 24px system-ui, sans-serif';
-          const cta = (ctaText || 'BOOK NOW • 24x7').toUpperCase();
-          const ctaW = Math.min(maxW, ctx.measureText(cta).width + 44);
-          roundRect(ctx, 40, dims.h - 88, ctaW, 48, 10);
-          ctx.fillStyle = '#38bdf8';
-          ctx.fill();
-          ctx.fillStyle = '#0f172a';
-          ctx.fillText(cta, 62, dims.h - 56);
-        }
+        drawDefaultBrandBadge(ctx, biz, dims.w / 2, dims.h - 82);
       }
 
-      drawLogo(ctx, logoImg, dims, useLogoTransparent);
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'italic 800 32px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 8;
+      ctx.fillText(tagline, dims.w / 2, dims.h - 44, dims.w - 360);
+      ctx.shadowBlur = 0;
+
+      ctx.beginPath();
+      ctx.moveTo(dims.w / 2 - 190, dims.h - 24);
+      ctx.quadraticCurveTo(dims.w / 2, dims.h - 32, dims.w / 2 + 205, dims.h - 22);
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#facc15';
+      ctx.stroke();
+      ctx.restore();
+
+      drawStarburstSticker(ctx, stickerText, dims.w - 146, dims.h - 146, 128);
+
       return canvas.toDataURL('image/png');
     }
 
-    async function createReelVideo(imageSrcs, ratio, biz, topic, ctaText, logoImg, onProgress) {
+    async function composeCanvaPoster(bgSrc, logoImg, ratio, biz, topic, tagline) {
+      const dims = ratio === '9:16' ? { w: 1080, h: 1920 } : (ratio === '4:5' ? { w: 1080, h: 1350 } : { w: 1080, h: 1080 });
+      const canvas = document.createElement('canvas');
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+      const ctx = canvas.getContext('2d');
+      const bg = await loadImg(bgSrc);
+      const scale = Math.max(dims.w / bg.width, dims.h / bg.height);
+      ctx.drawImage(bg, (dims.w - bg.width * scale) / 2, (dims.h - bg.height * scale) / 2, bg.width * scale, bg.height * scale);
+
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(22, 22, dims.w - 44, dims.h - 44);
+
+      const grad = ctx.createLinearGradient(0, dims.h * 0.48, 0, dims.h);
+      grad.addColorStop(0, 'rgba(15,23,42,0)');
+      grad.addColorStop(1, 'rgba(15,23,42,0.95)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, dims.h * 0.48, dims.w, dims.h * 0.52);
+
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 44px Georgia, serif';
+      ctx.fillText(biz.toUpperCase(), 54, 96);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 38px system-ui, sans-serif';
+      const lines = wrapTextLines(ctx, topic, dims.w - 300, 3);
+      lines.forEach((ln, i) => ctx.fillText(ln, 54, dims.h - 170 + i * 48));
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'italic bold 28px system-ui, sans-serif';
+      ctx.fillText(tagline, 54, dims.h - 52);
+
+      if (logoImg) {
+        const useLogoTransparent = document.getElementById('logoTransparent').checked;
+        const lSrc = useLogoTransparent ? makeTransparentCanvas(logoImg) : logoImg;
+        const lw = dims.w * 0.2;
+        const lh = (logoImg.height / logoImg.width) * lw;
+        ctx.drawImage(lSrc, dims.w - lw - 42, dims.h - lh - 42, lw, lh);
+      }
+      return canvas.toDataURL('image/png');
+    }
+
+    async function createReelVideo(imageSrcs, ratio, biz, tagline, logoImg, onProgress) {
       if (typeof MediaRecorder === 'undefined') {
-        throw new Error('यह ब्राउज़र वीडियो रिकॉर्डिंग (MediaRecorder) सपोर्ट नहीं करता।');
+        throw new Error('यह ब्राउज़र वीडियो रिकॉर्डिंग सपोर्ट नहीं करता।');
       }
       const dims = ratio === '9:16' ? { w: 720, h: 1280 } : (ratio === '4:5' ? { w: 720, h: 900 } : { w: 720, h: 720 });
       const canvas = document.createElement('canvas');
       canvas.width = dims.w;
       canvas.height = dims.h;
       const ctx = canvas.getContext('2d');
-
       const imgs = await Promise.all(imageSrcs.map(loadImg));
-      const useLogoTransparent = document.getElementById('logoTransparent').checked;
-      const logoSrcCanvas = logoImg ? (useLogoTransparent ? makeTransparentCanvas(logoImg) : logoImg) : null;
 
-      const mimeOptions = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-      const mimeType = mimeOptions.find((m) => MediaRecorder.isTypeSupported(m)) || 'video/webm';
-
+      const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((m) => MediaRecorder.isTypeSupported(m)) || 'video/webm';
       const stream = canvas.captureStream(30);
       const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 3_000_000 });
       const chunks = [];
       recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
-
       const done = new Promise((resolve) => {
         recorder.onstop = () => resolve(URL.createObjectURL(new Blob(chunks, { type: mimeType })));
       });
 
       const fps = 30;
-      const secPerSlide = 2.5;
+      const secPerSlide = 2.6;
       const totalFrames = Math.round(imgs.length * secPerSlide * fps);
       const framesPerSlide = Math.round(secPerSlide * fps);
-
       recorder.start();
 
       for (let f = 0; f < totalFrames; f++) {
         const slideIdx = Math.min(imgs.length - 1, Math.floor(f / framesPerSlide));
         const localProgress = (f % framesPerSlide) / framesPerSlide;
         const img = imgs[slideIdx];
-
-        const zoom = 1 + localProgress * 0.1;
+        const zoom = 1 + localProgress * 0.08;
         const baseScale = Math.max(dims.w / img.width, dims.h / img.height) * zoom;
-        const dw = img.width * baseScale;
-        const dh = img.height * baseScale;
-
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(0, 0, dims.w, dims.h);
-        ctx.drawImage(img, (dims.w - dw) / 2, (dims.h - dh) / 2, dw, dh);
+        ctx.drawImage(img, (dims.w - img.width * baseScale) / 2, (dims.h - img.height * baseScale) / 2, img.width * baseScale, img.height * baseScale);
 
-        if (localProgress < 0.18 && slideIdx > 0) {
-          const prev = imgs[slideIdx - 1];
-          const pScale = Math.max(dims.w / prev.width, dims.h / prev.height) * 1.1;
-          ctx.save();
-          ctx.globalAlpha = 1 - localProgress / 0.18;
-          ctx.drawImage(prev, (dims.w - prev.width * pScale) / 2, (dims.h - prev.height * pScale) / 2, prev.width * pScale, prev.height * pScale);
-          ctx.restore();
-        }
-
-        const grad = ctx.createLinearGradient(0, dims.h * 0.62, 0, dims.h);
-        grad.addColorStop(0, 'rgba(15,23,42,0)');
-        grad.addColorStop(1, 'rgba(15,23,42,0.92)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, dims.h * 0.62, dims.w, dims.h * 0.38);
-
-        ctx.font = 'bold 24px system-ui, sans-serif';
-        const bText = biz.toUpperCase();
-        const bW = Math.min(dims.w - 60, ctx.measureText(bText).width + 40);
-        roundRect(ctx, 28, 36, bW, 48, 24);
-        ctx.fillStyle = 'rgba(15,23,42,0.86)';
-        ctx.fill();
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(bText, 48, 68);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 26px system-ui, sans-serif';
-        const lines = wrapTextLines(ctx, topic, dims.w - 200, 2);
-        lines.forEach((ln, idx) => ctx.fillText(ln, 28, dims.h - 110 + idx * 34));
-
-        ctx.font = 'bold 20px system-ui, sans-serif';
-        const cta = (ctaText || 'BOOK NOW • 24x7').toUpperCase();
-        const ctaW = Math.min(dims.w - 200, ctx.measureText(cta).width + 36);
-        roundRect(ctx, 28, dims.h - 68, ctaW, 40, 8);
-        ctx.fillStyle = '#facc15';
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(cta, 46, dims.h - 41);
-
-        if (logoSrcCanvas) {
-          const lgW = dims.w * 0.2;
-          const lgH = (logoImg.height / logoImg.width) * lgW;
-          ctx.drawImage(logoSrcCanvas, dims.w - lgW - 22, dims.h - lgH - 22, lgW, lgH);
-        }
-
-        if (onProgress && f % 10 === 0) {
-          onProgress(Math.round(((f + 1) / totalFrames) * 100));
-        }
+        if (onProgress && f % 10 === 0) onProgress(Math.round(((f + 1) / totalFrames) * 100));
         await new Promise((r) => setTimeout(r, 1000 / fps));
       }
 
@@ -775,42 +910,66 @@
       else if (ratioEl.value === '9:16') ratioEl.value = '1:1';
     }
 
+    async function callAiBackend(prompts, model, ratio) {
+      const cfRes = await fetch('/api/generate-images', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: prompts[0],
+          prompts,
+          count: prompts.length,
+          model,
+          ratio
+        })
+      });
+      if (!cfRes.ok) {
+        const errText = await cfRes.text();
+        let errMsg = `HTTP ${cfRes.status}`;
+        try { errMsg = JSON.parse(errText).error || errMsg; } catch {}
+        throw new Error(`Cloudflare AI Error: ${errMsg}`);
+      }
+      const data = await cfRes.json();
+      if (!data.images?.length) throw new Error(data.error || 'AI से कोई फोटो नहीं मिली।');
+      return data;
+    }
+
     async function generatePreview() {
       const btn = document.getElementById('genBtn');
       const warnBox = document.getElementById('warnBox');
       warnBox.style.display = 'none';
 
       const apiKey = document.getElementById('geminiKey').value.trim();
-      const biz = document.getElementById('bizName').value.trim() || 'HOTEL GS HOME';
-      const ctaText = document.getElementById('ctaText').value.trim() || 'BOOK NOW • 24x7';
-      const topic = document.getElementById('topic').value.trim() || 'साफ़-सुथरे कमरे, फ्री Wi-Fi और 24x7 चेक-इन सुविधा।';
+      const biz = document.getElementById('bizName').value.trim() || 'Hotel GS Home';
+      const tagline = document.getElementById('tagline').value.trim() || 'Stay Smart... Feel the Difference...';
+      const features = document.getElementById('featuresInput').value.split(',').map((s) => s.trim()).filter(Boolean);
+      const stickerText = document.getElementById('stickerText').value.trim() || 'Perfect Stay for Couples, Families & Business Guests';
+      const topic = document.getElementById('topic').value.trim() || 'Weekend Special Stay & Clean AC Rooms';
       const type = document.getElementById('contentType').value;
-      const promoStyle = document.getElementById('promoStyle').value;
       const count = parseInt(document.getElementById('imgCount').value, 10);
       const ratio = document.getElementById('aspectRatio').value;
       const cssRatio = ratio.replace(':', ' / ');
+      const model = document.getElementById('aiModel').value;
 
       const grid = document.getElementById('previewGrid');
       const captionBox = document.getElementById('captionBox');
       const total = type === 'canva' ? 1 : count;
 
       btn.disabled = true;
-      btn.textContent = '⏳ बन रहा है... कृपया प्रतीक्षा करें';
-      captionBox.textContent = '⏳ कैप्शन और क्रिएटिव्स तैयार हो रहे हैं...';
-      grid.innerHTML = '<div class="preview-img">⏳ AI और डिज़ाइन इंजन काम कर रहा है...</div>';
+      btn.textContent = '⏳ आपका एड पोस्टर बन रहा है...';
+      captionBox.textContent = '⏳ कैप्शन तैयार हो रहा है...';
+      grid.innerHTML = '<div class="preview-img">⏳ AI से कपल फोटो और एड पोस्टर बन रहे हैं (15-20 सेकंड)...</div>';
 
       try {
-        let bubbles = [
-          `Yaar... ${biz} mein kya special hai? 🤔`,
-          `Clean Room, 100% Safety aur Top Comfort! ❤️`
-        ];
+        let dialoguePairs = DEFAULT_DIALOGUES.map((pair) => [
+          pair[0].replace('{BIZ}', biz),
+          pair[1].replace('{BIZ}', biz)
+        ]);
 
-        let aiPrompts = [
-          `Realistic luxury modern hotel room interior with warm golden ambient lighting, crisp white bedding, clean hospitality photography, ultra detailed, no text, no watermark`,
-          `Cozy boutique hotel bedroom and lounge area with fresh flowers, warm evening lights, welcoming atmosphere, high resolution commercial photography, no text`,
-          `Modern clean hotel reception and stylish guest suite with comfortable sofa, soft daylight, architectural interior photography, sharp focus, no text`,
-          `Luxury hospitality suite with complimentary coffee setup, clean aesthetic, warm sunlight through curtains, realistic photography, no text`,
-          `Welcoming hotel exterior and illuminated entrance at dusk, modern boutique hotel vibe, realistic commercial photography, no text`
+        let couplePrompts = [
+          `Realistic commercial photography of a happy smiling young Indian couple sitting together on a cozy sofa in a warm luxury hotel lounge, looking at each other warmly, generous headroom space at top of frame, warm golden ambient lights, DSLR 50mm, no text, no watermark`,
+          `Realistic commercial photography of a cheerful Indian couple relaxing in a bright modern luxury hotel room, holding coffee mugs, smiling naturally, generous space above their heads, warm sunlight, ultra realistic, no text, no watermark`,
+          `Realistic lifestyle photo of a well-dressed Indian couple checking into a modern boutique hotel lobby, happy smiling faces, warm ambient lighting, wide medium shot with space above heads, no text, no watermark`,
+          `Realistic candid photo of a happy young Indian family or couple sitting comfortably in a luxury hotel suite sofa, warm inviting interior lights, plenty of headroom above heads, sharp focus, no text`
         ];
 
         if (apiKey) {
@@ -821,16 +980,13 @@
               body: JSON.stringify({
                 contents: [{
                   parts: [{
-                    text: `For business "${biz}" and offer/topic "${topic}", return ONLY a valid JSON object with:
+                    text: `For Indian hotel "${biz}" (Topic: "${topic}"), return ONLY JSON:
 {
-  "caption": "engaging Hindi/Hinglish social media caption with emojis and 5 relevant hashtags",
-  "bubbles": ["short curious Hinglish line 1 with emoji (max 9 words)", "short catchy Hinglish reply line 2 with emoji (max 9 words)"],
-  "imagePrompts": [
-    "detailed realistic commercial photography prompt 1 in English (no text/words inside image)",
-    "detailed realistic commercial photography prompt 2 in English (different angle/scene, no text/words)",
-    "detailed realistic commercial photography prompt 3 in English (different scene, no text/words)",
-    "detailed realistic commercial photography prompt 4 in English (different scene, no text/words)",
-    "detailed realistic commercial photography prompt 5 in English (different scene, no text/words)"
+  "caption": "catchy Hindi/Hinglish social post with emojis and 5 hashtags",
+  "dialogues": [
+    ["short Hinglish question with 1 emoji (max 7 words)", "short Hinglish reply containing '${biz}' and 1 emoji (max 8 words)"],
+    ["short Hinglish question 2 with 1 emoji (max 7 words)", "short Hinglish reply 2 containing '${biz}' and 1 emoji (max 8 words)"],
+    ["short Hinglish question 3 with 1 emoji (max 7 words)", "short Hinglish reply 3 containing '${biz}' and 1 emoji (max 8 words)"]
   ]
 }`
                   }]
@@ -842,67 +998,61 @@
             const rawJson = capData?.candidates?.[0]?.content?.parts?.[0]?.text;
             if (rawJson) {
               const parsed = JSON.parse(rawJson);
-              captionBox.textContent = parsed.caption || `✨ ${biz} ✨\n\n${topic}`;
-              if (Array.isArray(parsed.bubbles) && parsed.bubbles.length >= 2) bubbles = parsed.bubbles;
-              if (Array.isArray(parsed.imagePrompts) && parsed.imagePrompts.length >= 1) aiPrompts = parsed.imagePrompts;
+              if (parsed.caption) captionBox.textContent = parsed.caption;
+              if (Array.isArray(parsed.dialogues) && parsed.dialogues.length > 0) dialoguePairs = parsed.dialogues;
             }
-          } catch (e) {
-            captionBox.textContent = `✨ ${biz} ✨\n\n${topic}\n\n📞 ${ctaText}\n\n#HotelGSHome #BestStay #CleanRooms #BookNow #Hospitality`;
-          }
-        } else {
-          captionBox.textContent = `✨ ${biz} ✨\n\n${topic}\n\nअभी बुकिंग के लिए संपर्क करें: ${ctaText}\n\n#${biz.replace(/\s+/g, '')} #SpecialOffer #CleanRooms #BestStay #DailyUpdate`;
+          } catch {}
         }
 
-        const bgFiles = Array.from(document.getElementById('bgUpload').files || []);
-        const charFile = document.getElementById('charUpload').files?.[0];
-        const charImg = charFile ? await loadImg(await readFileAsDataURL(charFile)) : null;
+        if (!apiKey || captionBox.textContent.startsWith('⏳')) {
+          captionBox.textContent = `✨ ${biz} ✨\n${tagline}\n\n✅ ${features.join(' | ')}\n📍 ${topic}\n\nअभी बुकिंग के लिए मैसेज करें! 💬\n\n#${biz.replace(/\s+/g, '')} #HotelStay #CoupleFriendly #CleanRooms #WeekendVibes`;
+        }
+
+        const roomFiles = Array.from(document.getElementById('roomUpload').files || []);
+        const coupleFiles = Array.from(document.getElementById('coupleUpload').files || []);
         const logoImg = savedLogoDataUrl ? await loadImg(savedLogoDataUrl) : null;
 
-        let rawImages = [];
-        if (bgFiles.length > 0) {
-          grid.innerHTML = `<div class="preview-img">⏳ आपकी अपलोड की हुई ${bgFiles.length} फोटो पर डिज़ाइन सेट हो रहा है...</div>`;
-          rawImages = await Promise.all(bgFiles.slice(0, 5).map(readFileAsDataURL));
+        let heroSrcs = [];
+        if (coupleFiles.length > 0) {
+          heroSrcs = await Promise.all(coupleFiles.slice(0, total).map(readFileAsDataURL));
         } else {
-          const selectedModel = document.getElementById('aiModel').value;
-          grid.innerHTML = `<div class="preview-img">⏳ Cloudflare Workers AI (${selectedModel.split('/').pop()}) से ${total} प्रोमो फोटो बन रही हैं...</div>`;
-
-          const cfRes = await fetch('/api/generate-images', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              prompt: aiPrompts[0],
-              prompts: aiPrompts.slice(0, total),
-              count: total,
-              model: selectedModel,
-              ratio
-            })
-          });
-
-          if (!cfRes.ok) {
-            const errText = await cfRes.text();
-            let errMsg = `HTTP ${cfRes.status}`;
-            try { errMsg = JSON.parse(errText).error || errMsg; } catch {}
-            throw new Error(`Cloudflare AI Backend (/api/generate-images): ${errMsg}। यदि आप सीधे HTML फाइल खोल रहे हैं, तो कृपया Cloudflare Pages / Wrangler से चलाएँ या नीचे अपनी रूम फोटो अपलोड करें।`);
-          }
-
-          const cfData = await cfRes.json();
-          if (!cfData.images?.length) {
-            throw new Error(cfData.error || 'AI से कोई फोटो नहीं मिली।');
-          }
-          rawImages = cfData.images;
+          const cfData = await callAiBackend(couplePrompts.slice(0, total), model, ratio);
+          heroSrcs = cfData.images;
           if (cfData.warnings?.length) {
-            warnBox.textContent = `ℹ️ कुछ फोटो में दिक्कत आई: ${cfData.warnings.join(' | ')}`;
+            warnBox.textContent = `ℹ️ ${cfData.warnings.join(' | ')}`;
             warnBox.style.display = 'block';
           }
         }
 
-        if (type === 'reel') {
-          grid.innerHTML = `<div class="preview-img" id="reelProg">🎬 AI Reel वीडियो रेंडर हो रहा है... 0%</div>`;
-          const videoUrl = await createReelVideo(rawImages, ratio, biz, topic, ctaText, logoImg, (pct) => {
-            const el = document.getElementById('reelProg');
-            if (el) el.textContent = `🎬 AI Reel वीडियो रेंडर हो रहा है... ${pct}%`;
-          });
+        let roomImgs = [];
+        if (roomFiles.length > 0) {
+          const roomSrcs = await Promise.all(roomFiles.slice(0, 4).map(readFileAsDataURL));
+          roomImgs = await Promise.all(roomSrcs.map(loadImg));
+        } else if (type === 'agency') {
+          const roomPrompt = [`Luxury clean modern Indian hotel bedroom with warm headboard lights and crisp white bedsheets, architectural interior photography, no text`];
+          const roomData = await callAiBackend(roomPrompt, model, '1:1');
+          roomImgs = [await loadImg(roomData.images[0])];
+        }
 
+        const composedImages = [];
+        for (let i = 0; i < heroSrcs.length; i++) {
+          const roomImg = roomImgs.length ? roomImgs[i % roomImgs.length] : null;
+          if (type === 'canva') {
+            composedImages.push(await composeCanvaPoster(heroSrcs[i], logoImg, ratio, biz, topic, tagline));
+          } else {
+            const pair = dialoguePairs[i % dialoguePairs.length];
+            composedImages.push(
+              await composeAgencyAd(heroSrcs[i], roomImg, logoImg, ratio, pair, biz, features, tagline, stickerText)
+            );
+          }
+        }
+
+        if (type === 'reel') {
+          grid.innerHTML = `<div class="preview-img" id="reelProg">🎬 रील वीडियो बन रहा है... 0%</div>`;
+          const videoUrl = await createReelVideo(composedImages, ratio, biz, tagline, logoImg, (pct) => {
+            const el = document.getElementById('reelProg');
+            if (el) el.textContent = `🎬 रील वीडियो बन रहा है... ${pct}%`;
+          });
           grid.innerHTML = '';
           const wrap = document.createElement('div');
           wrap.style.display = 'flex';
@@ -920,12 +1070,11 @@
           video.style.width = '100%';
           video.style.borderRadius = '12px';
           video.style.aspectRatio = cssRatio;
-          video.style.background = '#000';
 
           const dl = document.createElement('a');
           dl.href = videoUrl;
-          dl.download = `${biz.replace(/\s+/g, '-')}-reel.webm`;
-          dl.textContent = '⬇️ Reel वीडियो डाउनलोड करें (.webm)';
+          dl.download = `${biz.replace(/\s+/g, '-')}-ad-reel.webm`;
+          dl.textContent = '⬇️ Reel डाउनलोड करें (.webm)';
           dl.className = 'btn btn-secondary';
           dl.style.textAlign = 'center';
           dl.style.textDecoration = 'none';
@@ -934,36 +1083,30 @@
           wrap.appendChild(dl);
           grid.appendChild(wrap);
         } else {
-          const finalImages = await Promise.all(
-            rawImages.map((src) =>
-              composePostImage(src, charImg, logoImg, ratio, bubbles, type, promoStyle, biz, topic, ctaText)
-            )
-          );
-
           grid.innerHTML = '';
-          finalImages.forEach((src, idx) => {
+          composedImages.forEach((src, idx) => {
             const wrap = document.createElement('div');
             wrap.style.display = 'flex';
             wrap.style.flexDirection = 'column';
-            wrap.style.gap = '6px';
+            wrap.style.gap = '8px';
 
             const img = document.createElement('img');
             img.src = src;
-            img.alt = `Final Post ${idx + 1}`;
+            img.alt = `Hotel Ad ${idx + 1}`;
             img.style.width = '100%';
-            img.style.borderRadius = '10px';
+            img.style.borderRadius = '12px';
             img.style.aspectRatio = cssRatio;
             img.style.objectFit = 'cover';
 
             const dl = document.createElement('a');
             dl.href = src;
-            dl.download = `${biz.replace(/\s+/g, '-')}-promo-${idx + 1}.png`;
-            dl.textContent = `⬇️ डाउनलोड #${idx + 1}`;
+            dl.download = `${biz.replace(/\s+/g, '-')}-ad-${idx + 1}.png`;
+            dl.textContent = `⬇️ पोस्टर #${idx + 1} डाउनलोड करें`;
             dl.className = 'btn btn-secondary';
             dl.style.textAlign = 'center';
             dl.style.textDecoration = 'none';
-            dl.style.padding = '8px';
-            dl.style.fontSize = '0.85rem';
+            dl.style.padding = '9px';
+            dl.style.fontSize = '0.88rem';
 
             wrap.appendChild(img);
             wrap.appendChild(dl);
@@ -974,7 +1117,7 @@
         grid.innerHTML = `<div class="preview-img" style="border-color:#ef4444; color:#fca5a5;">❌ ${err.message}</div>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = '✨ आज की पोस्ट / फोटो / रील जनरेट करें';
+        btn.textContent = '✨ सैंपल जैसी प्रमोशन पोस्ट जनरेट करें';
       }
     }
 
@@ -982,13 +1125,13 @@
       const txt = document.getElementById('captionBox').textContent;
       navigator.clipboard?.writeText(txt);
       const status = document.getElementById('pubStatus');
-      status.textContent = '✅ कैप्शन क्लिपबोर्ड पर कॉपी हो गया!';
+      status.textContent = '✅ कैप्शन कॉपी हो गया!';
       status.style.display = 'inline';
     }
 
     function publishMock() {
       const status = document.getElementById('pubStatus');
-      status.textContent = '✅ अभी फोटो/पोस्टर की क्वालिटी टेस्ट करें — पसंद आने पर Step 3 में Meta API जोड़ेंगे!';
+      status.textContent = '✅ डिज़ाइन चेक करें — पसंद आए तो बताइए, फिर हम Step 3 (Facebook/Instagram Auto-Post) जोड़ेंगे!';
       status.style.display = 'inline';
     }
   </script>
@@ -996,9 +1139,4 @@
 </html>
 ```
 
-### अब फटाफट यह करें:
-1. कोड के कोने में **Copy** दबाएँ → **Notepad** में `Ctrl + V` से पेस्ट करें।
-2. **File → Save As** → बाईं तरफ **Desktop** चुनें → नीचे **Save as type** में **All Files (*.*)** चुनें → नाम लिखें **`index.html`** → **Save** करें।
-3. Desktop पर जाकर **`index.html`** पर दो बार क्लिक करें!
-
-जब खुल जाए और अपनी रूम फोटो डालकर देख लें, तो बताइए!
+बस ये 4 कदम करके **`https://social-auto-poster.pages.dev/`** को Refresh (`Ctrl + Shift + R`) कीजिए और बताइए कैसा बना! 😊
